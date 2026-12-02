@@ -195,6 +195,7 @@
     <Compile Include="Assets\Scripts\Features\Building\Materials\MaterialBreakEffect.cs" />
     <Compile Include="Assets\Scripts\Features\Combat\Turrets\TurretTargetSelector.cs" />
     <Compile Include="Assets\Scripts\Features\Simulation\Units\RuntimeUnitMember.cs" />
+    <Compile Include="Assets\Scripts\Features\Combat\Skirmish\FleetScalePlayerChecks.cs" />
     <Compile Include="Assets\Scripts\Features\Power\Devices\PowerGeneratingUnit.cs" />
     <Compile Include="Assets\Scripts\Features\World\Terrain\ProceduralVoxelWorld.cs" />
     <Compile Include="Assets\Scripts\Features\Siege\Hangars\ResizeHangarAction.cs" />
@@ -261,6 +262,7 @@
     <Compile Include="Assets\Scripts\Features\Presentation\Blocks\IndustrialPartMotion.cs" />
     <Compile Include="Assets\Scripts\Features\Siege\Hangars\HangarModule.cs" />
     <Compile Include="Assets\Scripts\Features\Bots\Repair\RepairTargetSearch.cs" />
+    <Compile Include="Assets\Scripts\Features\Combat\Skirmish\FleetScaleTimings.cs" />
     <Compile Include="Assets\Scripts\Features\Diagnostics\Interface\PerformanceMonitor.cs" />
     <Compile Include="Assets\Scripts\Features\Bots\Repair\RepairBot.cs" />
     <Compile Include="Assets\Scripts\Features\World\Outposts\OutpostEncounterDirector.cs" />

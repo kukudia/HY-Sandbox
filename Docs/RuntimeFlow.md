@@ -192,6 +192,59 @@ flowchart TD
 - [SiegeGameplayStage.Exit](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L669)
 <!-- source: Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs|Exit -->
 
+## 舰船数量与帧时间对照
+
+显式命令行参数启动多舰夹具。固定舰型、双方规模、镜头和耐久储备，在装配和预热后按帧记录独立 Player 的实际交战。开发版可同时记录主线程标记。
+
+```mermaid
+flowchart TD
+    A["FleetScalePlayerChecks.Initialize()"]
+    click A "../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L67" "打开源码"
+    B["FleetScalePlayerChecks.SceneLoaded()"]
+    click B "../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L96" "打开源码"
+    C["FleetScalePlayerChecks.Update()"]
+    click C "../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L128" "打开源码"
+    D["FleetScalePlayerChecks.Deploy()"]
+    click D "../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L193" "打开源码"
+    E["ModularUnitFactory.Spawn()"]
+    click E "../Assets/Scripts/Features/Simulation/Units/ModularUnitFactory.cs#L41" "打开源码"
+    F["FleetScalePlayerChecks.Census()"]
+    click F "../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L252" "打开源码"
+    G["FleetScalePlayerChecks.Evaluate()"]
+    click G "../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L284" "打开源码"
+    H["FleetScalePlayerChecks.Finish()"]
+    click H "../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L331" "打开源码"
+    I["FleetScaleTimings.Sample()"]
+    click I "../Assets/Scripts/Features/Combat/Skirmish/FleetScaleTimings.cs#L70" "打开源码"
+    A -.->|加载场景| B
+    B -.->|后续帧| C
+    C --> D
+    D --> E
+    C --> F
+    C --> G
+    C --> H
+    C -->|仅诊断构建及参数| I
+```
+
+- [FleetScalePlayerChecks.Initialize](../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L67)
+<!-- source: Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs|Initialize -->
+- [FleetScalePlayerChecks.SceneLoaded](../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L96)
+<!-- source: Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs|SceneLoaded -->
+- [FleetScalePlayerChecks.Update](../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L128)
+<!-- source: Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs|Update -->
+- [FleetScalePlayerChecks.Deploy](../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L193)
+<!-- source: Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs|Deploy -->
+- [ModularUnitFactory.Spawn](../Assets/Scripts/Features/Simulation/Units/ModularUnitFactory.cs#L41)
+<!-- source: Assets/Scripts/Features/Simulation/Units/ModularUnitFactory.cs|Spawn -->
+- [FleetScalePlayerChecks.Census](../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L252)
+<!-- source: Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs|Census -->
+- [FleetScalePlayerChecks.Evaluate](../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L284)
+<!-- source: Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs|Evaluate -->
+- [FleetScalePlayerChecks.Finish](../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L331)
+<!-- source: Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs|Finish -->
+- [FleetScaleTimings.Sample](../Assets/Scripts/Features/Combat/Skirmish/FleetScaleTimings.cs#L70)
+<!-- source: Assets/Scripts/Features/Combat/Skirmish/FleetScaleTimings.cs|Sample -->
+
 ## 非凸浮岛接触与独立Player验证
 
 炮弹重叠/触发接触和舰船近场避障复用ImpactPhysics.ClosestPoint，非凸地形以bounds保守回退，避免Unity不支持的Collider.ClosestPoint调用。显式Player命令行夹具从真实菜单进入新版Siege，区分脚本伤害闭环与自然观察；结束返回工坊和菜单，不写个人蓝图。
@@ -199,9 +252,9 @@ flowchart TD
 ```mermaid
 flowchart TD
     A["NavigationObstacleQuery.Cast()"]
-    click A "../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L71" "打开源码"
+    click A "../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L72" "打开源码"
     B["NavigationObstacleQuery.TryGetOverlapEscape()"]
-    click B "../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L158" "打开源码"
+    click B "../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L161" "打开源码"
     C["ImpactPhysics.ClosestPoint()"]
     click C "../Assets/Scripts/Features/Simulation/Physics/ImpactPhysics.cs#L77" "打开源码"
     D["TurretProjectile.ResolveOverlaps()"]
@@ -209,9 +262,9 @@ flowchart TD
     E["TurretProjectile.OnTriggerEnter()"]
     click E "../Assets/Scripts/Features/Combat/Turrets/Projectiles/TurretProjectile.cs#L193" "打开源码"
     F["SiegeGameplayPlayerChecks.Initialize()"]
-    click F "../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L68" "打开源码"
+    click F "../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L84" "打开源码"
     G["SiegeGameplayPlayerChecks.Run()"]
-    click G "../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L160" "打开源码"
+    click G "../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L184" "打开源码"
     H["MainMenuController.LaunchSelected()"]
     click H "../Assets/Scripts/Features/MainMenu/MainMenuController.cs#L246" "打开源码"
     I["SiegeGameplayStage.BeginWave()"]
@@ -219,7 +272,7 @@ flowchart TD
     J["GameModeController.ReturnToBuild()"]
     click J "../Assets/Scripts/Features/Simulation/Modes/GameModeController.cs#L207" "打开源码"
     K["SiegeGameplayPlayerChecks.Finish()"]
-    click K "../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L396" "打开源码"
+    click K "../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L465" "打开源码"
     A --> C
     B --> C
     D --> C
@@ -231,9 +284,9 @@ flowchart TD
     G -.->|记录真实结果| K
 ```
 
-- [NavigationObstacleQuery.Cast](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L71)
+- [NavigationObstacleQuery.Cast](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L72)
 <!-- source: Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs|Cast -->
-- [NavigationObstacleQuery.TryGetOverlapEscape](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L158)
+- [NavigationObstacleQuery.TryGetOverlapEscape](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L161)
 <!-- source: Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs|TryGetOverlapEscape -->
 - [ImpactPhysics.ClosestPoint](../Assets/Scripts/Features/Simulation/Physics/ImpactPhysics.cs#L77)
 <!-- source: Assets/Scripts/Features/Simulation/Physics/ImpactPhysics.cs|ClosestPoint -->
@@ -241,9 +294,9 @@ flowchart TD
 <!-- source: Assets/Scripts/Features/Combat/Turrets/Projectiles/TurretProjectile.cs|ResolveOverlaps -->
 - [TurretProjectile.OnTriggerEnter](../Assets/Scripts/Features/Combat/Turrets/Projectiles/TurretProjectile.cs#L193)
 <!-- source: Assets/Scripts/Features/Combat/Turrets/Projectiles/TurretProjectile.cs|OnTriggerEnter -->
-- [SiegeGameplayPlayerChecks.Initialize](../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L68)
+- [SiegeGameplayPlayerChecks.Initialize](../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L84)
 <!-- source: Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs|Initialize -->
-- [SiegeGameplayPlayerChecks.Run](../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L160)
+- [SiegeGameplayPlayerChecks.Run](../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L184)
 <!-- source: Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs|Run -->
 - [MainMenuController.LaunchSelected](../Assets/Scripts/Features/MainMenu/MainMenuController.cs#L246)
 <!-- source: Assets/Scripts/Features/MainMenu/MainMenuController.cs|LaunchSelected -->
@@ -251,7 +304,7 @@ flowchart TD
 <!-- source: Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs|BeginWave -->
 - [GameModeController.ReturnToBuild](../Assets/Scripts/Features/Simulation/Modes/GameModeController.cs#L207)
 <!-- source: Assets/Scripts/Features/Simulation/Modes/GameModeController.cs|ReturnToBuild -->
-- [SiegeGameplayPlayerChecks.Finish](../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L396)
+- [SiegeGameplayPlayerChecks.Finish](../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L465)
 <!-- source: Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs|Finish -->
 
 ## 机库可编辑出入口与垂直返航
@@ -3225,9 +3278,9 @@ flowchart TD
     C["NavigationAvoidance.ChooseClearDirection()"]
     click C "../Assets/Scripts/Features/Navigation/Local/NavigationAvoidance.cs#L189" "打开源码"
     D["NavigationObstacleQuery.Cast()"]
-    click D "../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L71" "打开源码"
+    click D "../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L72" "打开源码"
     E["NavigationObstacleQuery.TryGetOverlapEscape()"]
-    click E "../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L158" "打开源码"
+    click E "../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L161" "打开源码"
     F["BotFlightMotion.ApplyMovement()"]
     click F "../Assets/Scripts/Features/Bots/Navigation/BotFlightMotion.cs#L114" "打开源码"
     G["NavigationAvoidance.ConstrainVelocity()"]
@@ -3274,9 +3327,9 @@ flowchart TD
 <!-- source: Assets/Scripts/Features/Navigation/Local/NavigationAvoidance.cs|Evaluate -->
 - [NavigationAvoidance.ChooseClearDirection](../Assets/Scripts/Features/Navigation/Local/NavigationAvoidance.cs#L189)
 <!-- source: Assets/Scripts/Features/Navigation/Local/NavigationAvoidance.cs|ChooseClearDirection -->
-- [NavigationObstacleQuery.Cast](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L71)
+- [NavigationObstacleQuery.Cast](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L72)
 <!-- source: Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs|Cast -->
-- [NavigationObstacleQuery.TryGetOverlapEscape](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L158)
+- [NavigationObstacleQuery.TryGetOverlapEscape](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L161)
 <!-- source: Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs|TryGetOverlapEscape -->
 - [BotFlightMotion.ApplyMovement](../Assets/Scripts/Features/Bots/Navigation/BotFlightMotion.cs#L114)
 <!-- source: Assets/Scripts/Features/Bots/Navigation/BotFlightMotion.cs|ApplyMovement -->
@@ -5870,11 +5923,11 @@ flowchart TD
     L["EnemyController.ConfigureHoverThrusters()"]
     click L "../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L637" "打开源码"
     M["NavigationObstacleClimb.Blocked()"]
-    click M "../Assets/Scripts/Features/Navigation/Planning/NavigationObstacleClimb.cs#L274" "打开源码"
+    click M "../Assets/Scripts/Features/Navigation/Planning/NavigationObstacleClimb.cs#L276" "打开源码"
     Q["NavigationObstacleClimb.CanPass()"]
     click Q "../Assets/Scripts/Features/Navigation/Planning/NavigationObstacleClimb.cs#L143" "打开源码"
     N["NavigationObstacleClimb.GetHullBounds()"]
-    click N "../Assets/Scripts/Features/Navigation/Planning/NavigationObstacleClimb.cs#L242" "打开源码"
+    click N "../Assets/Scripts/Features/Navigation/Planning/NavigationObstacleClimb.cs#L243" "打开源码"
     O["NavigationAvoidance.Evaluate()"]
     click O "../Assets/Scripts/Features/Navigation/Local/NavigationAvoidance.cs#L73" "打开源码"
     P["EnemyController.GetReferenceVelocity()"]
@@ -5971,11 +6024,11 @@ flowchart TD
 <!-- source: Assets/Scripts/Features/Navigation/Planning/NavigationObstacleClimb.cs|TryGetHeight -->
 - [EnemyController.ConfigureHoverThrusters](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L637)
 <!-- source: Assets/Scripts/Features/Combat/Enemies/EnemyController.cs|ConfigureHoverThrusters -->
-- [NavigationObstacleClimb.Blocked](../Assets/Scripts/Features/Navigation/Planning/NavigationObstacleClimb.cs#L274)
+- [NavigationObstacleClimb.Blocked](../Assets/Scripts/Features/Navigation/Planning/NavigationObstacleClimb.cs#L276)
 <!-- source: Assets/Scripts/Features/Navigation/Planning/NavigationObstacleClimb.cs|Blocked -->
 - [NavigationObstacleClimb.CanPass](../Assets/Scripts/Features/Navigation/Planning/NavigationObstacleClimb.cs#L143)
 <!-- source: Assets/Scripts/Features/Navigation/Planning/NavigationObstacleClimb.cs|CanPass -->
-- [NavigationObstacleClimb.GetHullBounds](../Assets/Scripts/Features/Navigation/Planning/NavigationObstacleClimb.cs#L242)
+- [NavigationObstacleClimb.GetHullBounds](../Assets/Scripts/Features/Navigation/Planning/NavigationObstacleClimb.cs#L243)
 <!-- source: Assets/Scripts/Features/Navigation/Planning/NavigationObstacleClimb.cs|GetHullBounds -->
 - [NavigationAvoidance.Evaluate](../Assets/Scripts/Features/Navigation/Local/NavigationAvoidance.cs#L73)
 <!-- source: Assets/Scripts/Features/Navigation/Local/NavigationAvoidance.cs|Evaluate -->

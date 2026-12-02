@@ -1,0 +1,97 @@
+{
+  "benchmarkVersion": 1,
+  "gitBase": "e3d029856a6de6843773e537bc8f08366b243f5d",
+  "buildGuid": "c6ed5a1b81364270a3530d11d227f319",
+  "gameplayAssemblySha256": "8B80433803B9246382A2655E13FAA75ABEF97EFA131CC19C2737234C18D6526E",
+  "unity": "6000.6.8f1",
+  "graphics": "Direct3D11",
+  "display": "1280x720 windowed, PC, vSync=0, targetFrameRate=120",
+  "secondsRequested": 45,
+  "reportRows": "4 through 6 in the companion Markdown table",
+  "runs": [
+    {
+      "run": 1,
+      "gpu": "NVIDIA GeForce RTX 3070",
+      "randomSeed": 4721,
+      "spawnSeed": 14741,
+      "cameraPosition": {
+        "x": 24.0,
+        "y": 65.0,
+        "z": -72.0
+      },
+      "cameraEuler": {
+        "x": 36.000003814697266,
+        "y": 348.0,
+        "z": 0.0
+      },
+      "frames": 5312,
+      "medianMs": 8.333695411682129,
+      "p95Ms": 8.396400451660156,
+      "p99Ms": 11.948299407958984,
+      "maxMs": 134.68580627441406,
+      "slowestFrameCombatSeconds": 0.16841554641723633,
+      "over16_67ms": 19,
+      "peakUnitsInBattle": 74.0,
+      "peakRegisteredAttackers": 2.0,
+      "initialBaseBlocks": 444,
+      "finalBaseBlocks": 444,
+      "wavesCompleted": 0
+    },
+    {
+      "run": 2,
+      "gpu": "NVIDIA GeForce RTX 3070",
+      "randomSeed": 4721,
+      "spawnSeed": 14741,
+      "cameraPosition": {
+        "x": 24.0,
+        "y": 65.0,
+        "z": -72.0
+      },
+      "cameraEuler": {
+        "x": 36.000003814697266,
+        "y": 348.0,
+        "z": 0.0
+      },
+      "frames": 5311,
+      "medianMs": 8.333695411682129,
+      "p95Ms": 8.36670207977295,
+      "p99Ms": 9.831498146057129,
+      "maxMs": 144.1660919189453,
+      "slowestFrameCombatSeconds": 0.17704343795776367,
+      "over16_67ms": 21,
+      "peakUnitsInBattle": 82.0,
+      "peakRegisteredAttackers": 2.0,
+      "initialBaseBlocks": 444,
+      "finalBaseBlocks": 431,
+      "wavesCompleted": 0
+    },
+    {
+      "run": 3,
+      "gpu": "NVIDIA GeForce RTX 3070",
+      "randomSeed": 4721,
+      "spawnSeed": 14741,
+      "cameraPosition": {
+        "x": 24.0,
+        "y": 65.0,
+        "z": -72.0
+      },
+      "cameraEuler": {
+        "x": 36.000003814697266,
+        "y": 348.0,
+        "z": 0.0
+      },
+      "frames": 5327,
+      "medianMs": 8.333602905273438,
+      "p95Ms": 8.361599922180176,
+      "p99Ms": 9.775396347045898,
+      "maxMs": 129.756103515625,
+      "slowestFrameCombatSeconds": 0.16299128532409668,
+      "over16_67ms": 19,
+      "peakUnitsInBattle": 92.0,
+      "peakRegisteredAttackers": 2.0,
+      "initialBaseBlocks": 444,
+      "finalBaseBlocks": 432,
+      "wavesCompleted": 0
+    }
+  ]
+}

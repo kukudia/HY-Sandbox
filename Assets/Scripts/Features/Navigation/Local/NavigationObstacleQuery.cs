@@ -68,8 +68,10 @@ internal sealed class NavigationObstacleQuery
         _overlapEscape = Vector3.zero;
     }
 
+    private static readonly Unity.Profiling.ProfilerMarker ObstacleCastMarker = new("HY.Navigation.ObstacleCast");
     internal bool Cast(Vector3 direction, float range, out RaycastHit nearest)
     {
+        using var timing = ObstacleCastMarker.Auto();
         nearest = default;
         if (direction.sqrMagnitude < 0.01f || range <= 0f)
         {
@@ -155,8 +157,10 @@ internal sealed class NavigationObstacleQuery
     }
 
     // SphereCast 不报告起点内部的形状；用重叠查询和物理最小分离方向补全该边界。
+    private static readonly Unity.Profiling.ProfilerMarker OverlapEscapeMarker = new("HY.Navigation.OverlapEscape");
     internal bool TryGetOverlapEscape(out Vector3 escape)
     {
+        using var timing = OverlapEscapeMarker.Auto();
         escape = Vector3.zero;
         _overlapObstacle = null;
         _overlapEscape = Vector3.zero;

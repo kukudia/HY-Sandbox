@@ -91,6 +91,17 @@ def main():
          'G --> H', 'J --> I'],
     )
     graph(
+        "舰船数量与帧时间对照",
+        "显式命令行参数启动多舰夹具。固定舰型、双方规模、镜头和耐久储备，在装配和预热后按帧记录独立 Player 的实际交战。开发版可同时记录主线程标记。",
+        {"A": "FleetScalePlayerChecks.Initialize", "B": "FleetScalePlayerChecks.SceneLoaded",
+         "C": "FleetScalePlayerChecks.Update", "D": "FleetScalePlayerChecks.Deploy",
+         "E": "ModularUnitFactory.Spawn", "F": "FleetScalePlayerChecks.Census",
+         "G": "FleetScalePlayerChecks.Evaluate", "H": "FleetScalePlayerChecks.Finish",
+         "I": "FleetScaleTimings.Sample"},
+        ['A -.->|加载场景| B', 'B -.->|后续帧| C', 'C --> D', 'D --> E',
+         'C --> F', 'C --> G', 'C --> H', 'C -->|仅诊断构建及参数| I'],
+    )
+    graph(
         "非凸浮岛接触与独立Player验证",
         "炮弹重叠/触发接触和舰船近场避障复用ImpactPhysics.ClosestPoint，非凸地形以bounds保守回退，避免Unity不支持的Collider.ClosestPoint调用。显式Player命令行夹具从真实菜单进入新版Siege，区分脚本伤害闭环与自然观察；结束返回工坊和菜单，不写个人蓝图。",
         {"A": "NavigationObstacleQuery.Cast", "B": "NavigationObstacleQuery.TryGetOverlapEscape",

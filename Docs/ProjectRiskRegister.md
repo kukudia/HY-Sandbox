@@ -1,5 +1,20 @@
 # HY-Sandbox 风险登记与行为契约
 
+<a id="r44"></a>
+
+### R44 · 功能扩展中的工作量放大（2026-12-02）
+
+本轮追踪正式 Siege 的射击、损毁、重组、导航和整备 UI 调用链，并检查既有场景与验证夹具。独立 Player 的帧时及实际负载见[多舰数量对照](Validation/2026-12-02-fleet-scale.md)和[首波基线](Validation/2026-12-02-siege-baseline.md)。首波同场比较、固定齐射和集中断裂回答不同的问题。
+
+| 触发与源码入口 | 当前工作、行为约束 | 验证与处理顺序 |
+| --- | --- | --- |
+| [舰体脱困与碰撞预测](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L161) | 活跃自主舰的推进速度约束在物理步内检查重叠，降频导航决策也会调用。每个过滤后的外部形状都要与本船缓存中的有效碰撞体精确比较；成员、启用状态、姿态和任务目标变化会影响结果。负责维持脱困和近距制动。 | 已在开发版固定舰型实测，10 → 20 艘时该段从 0.93 增至 4.50 ms/物理步。优先验证不相交形状对的提前筛除、同一步复用，以及密集舰队碰撞、卡住与帧时。详见[分项归因](Validation/2026-12-02-fleet-scale.md)。 |
+| [自主 AI 寻找敌舰](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L543) → [单位名单](../Assets/Scripts/Features/Simulation/PlayManager.cs#L364) | 没有有效优先目标时，每艘 AI 舰刷新目标都先清理整份单位名单，再逐个比较对手。两军同时翻倍时，两次遍历的候选访问量可接近四倍。已有优先目标的 Siege 攻击舰会提前返回。 | 同舰型的自主对战中比较 HY.Enemy.TargetSearch 的调用数、总耗时和最慢帧。本次 20 艘时 0.025 ms/物理步，低于同场近场脱困的 4.50 ms。 |
+| [实体炮弹发射与回收](../Assets/Scripts/Features/Combat/Turrets/Projectiles/TurretProjectile.cs#L93) | 每个炮口产生一枚炮弹。Launch 查询发射舰所有活动子碰撞体并逐对忽略碰撞，OnDisable 逐对恢复仍存活的碰撞体。20 发 × 200 个有效碰撞体会在发射时设置 4,000 对。对象池省下实例化，仍需完成每发的物理配对。 | 旧对象池耗时测试用空 owner。用[空场景齐射探针](../Tools/Validation/ProjectileOwnerCostProbe.cs)固定 20 发，比较 20/200 个碰撞体的发射和停用耗时。Unity 6000.6.8f1 空场景 Play，每档 3 次预热、15 批交替次序，[批次中位数](Validation/2026-12-02-projectile-owner-cost.json)分别为发射 0.069/0.965 ms、停用 0.072/0.865 ms。每批同一同步调用内执行，无物理步、渲染和示踪特效。任何替换机制都应保持自身过滤、近距离异舰命中和跨舰复用。 |
+| [局部断链与爆炸冲量](../Assets/Scripts/Features/Combat/Damage/ExplosionPropagation.cs#L39) | 有断链概率的模块爆炸时，先收集源舰全部方块，再筛半径。重组后按刚体查询子碰撞体寻找力点，给其耐久组件设置碰撞保护。连续爆炸会重复访问未受波及的舰体。已有同一爆炸批次内的单位去重。 | 固定爆点、半径和圈内几何，只增加圈外模块。对照断裂帧、每步重组次数、冲量和保护期。当前正式 Player 的爆炸归因待测。 |
+| [多舰寻路](../Assets/Scripts/Features/Navigation/Planning/NavigationLocalPath.cs#L284) | 需要重新规划的单位同步执行各自的 A*。单舰搜索有节点上限，多舰同一步遇阻仍可能集中执行。 | [历史单舰城区 Play 记录](Validation/2026-11-12-navigation-far-planning.md)中单次均值 4.074 ms、最高 6.093 ms。在同地图同时触发 1/5/10 艘重规划，按帧检查 HY.Enemy.PathReplan 总耗时、到达时间和碰撞，确认是否需要跨舰错峰。 |
+| [整备 HUD](../Assets/Scripts/Features/Siege/Gameplay/Interface/SiegeCombatHud.cs#L150) → [基地维修报价](../Assets/Scripts/Features/Siege/Battle/SiegeBase.cs#L130) | 允许维修期间 HUD 以 0.1 秒间隔询价，完好基地也重建现有模块字典、按设计逐块拼接 ID 和读取耐久。开战后此报价分支跳过。 | 用 MeridianAirworks 基地分别测空闲、单块受损与维修，检查分配与按钮刷新。若改为按变化刷新，覆盖失撑、拆分、修复、余额不足和实际扣费。整备开销须从整备阶段采样。 |
+
 ## 资源包和 Research 清理
 
 正式场景使用 Art 中的字体、材质、特效及地形网格。移出供应商原包和研究场景时保留正式资源 GUID，保留 TMP 默认资源及其着色器依赖。已归档 GUID 反查无保留项目资源引用。Unity 6000.6.8f1 导入与编译通过，主菜单 Play 回归通过 138 项，集中 VFX 检查覆盖 54 个挂载点和 3 个组合。保留的两个调试场景已确认可导入，独立 Player 打包和长时间对战尚未验证。

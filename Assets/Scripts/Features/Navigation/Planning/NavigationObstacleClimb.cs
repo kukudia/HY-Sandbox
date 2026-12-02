@@ -239,8 +239,10 @@ internal sealed class NavigationObstacleClimb
             unit);
     }
 
+    private static readonly Unity.Profiling.ProfilerMarker HullBoundsMarker = new("HY.Navigation.HullBounds");
     internal Bounds GetHullBounds(ControlUnit unit)
     {
+        using var timing = HullBoundsMarker.Auto();
         if (hull == null || hullOwner != unit || hullVersion != Durability.HierarchyVersion || Time.time >= nextHullRefresh)
         {
             hull = unit.GetComponentsInChildren<Collider>();

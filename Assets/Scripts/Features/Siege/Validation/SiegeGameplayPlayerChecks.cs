@@ -1,5 +1,5 @@
 // 职责：仅显式命令行参数启用新版菜单到Siege的独立Player闭环和自然战斗观察，不写玩家蓝图。
-// 入口：Initialize()；smoke明确施加真实伤害，soak只观察自然战斗；两类结果分开报告。
+// 入口：Initialize()；smoke施加伤害，soak观察自然战斗，benchmark固定场景并在战斗结束后写盘。
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -21,6 +21,7 @@ public sealed class SiegeGameplayPlayerChecks : MonoBehaviour
         public int wave;
         public string phase;
         public int enemyCockpits;
+        public int registeredAttackers;
         public int units;
         public int blocks;
         public long memoryBytes;
@@ -46,6 +47,18 @@ public sealed class SiegeGameplayPlayerChecks : MonoBehaviour
         public float p95Ms;
         public float p99Ms;
         public int frames;
+        public int benchmarkVersion;
+        public int randomSeed;
+        public int spawnSeed;
+        public string quality;
+        public string gpu;
+        public bool windowed;
+        public Vector3 cameraPosition;
+        public Vector3 cameraEuler;
+        public float maxMs;
+        public float slowestFrameCombatSeconds;
+        public string slowestFramePhase;
+        public int framesOver60FpsBudget;
         public List<string> checks = new List<string>();
         public List<string> actions = new List<string>();
         public List<string> errors = new List<string>();
@@ -56,11 +69,14 @@ public sealed class SiegeGameplayPlayerChecks : MonoBehaviour
     private readonly List<float> frameTimes = new List<float>();
     private string output;
     private bool soak;
+    private bool benchmark;
+    private const int BenchmarkSeed = 4721;
     private bool roof;
     private int exampleIndex;
     private bool finished;
     private float seconds = 180f;
     private float started;
+    private float combatStarted;
     private float nextSample;
     private float deadline;
     private IEnumerator scenario;
@@ -81,6 +97,7 @@ public sealed class SiegeGameplayPlayerChecks : MonoBehaviour
         checks.output = Path.GetFullPath(args[index + 1]);
         Directory.CreateDirectory(Path.GetDirectoryName(checks.output));
         checks.soak = Array.IndexOf(args, "-siege-gameplay-soak") >= 0;
+        checks.benchmark = checks.soak && Array.IndexOf(args, "-siege-gameplay-benchmark") >= 0;
         checks.roof = Array.IndexOf(args, "-siege-gameplay-roof") >= 0;
         int exampleArgument = Array.IndexOf(args, "-siege-gameplay-example");
         if (exampleArgument >= 0 && exampleArgument + 1 < args.Length && int.TryParse(args[exampleArgument + 1], out int exampleIndex))
@@ -144,7 +161,14 @@ public sealed class SiegeGameplayPlayerChecks : MonoBehaviour
 
         if (report.phase == "combat")
         {
-            frameTimes.Add(Time.unscaledDeltaTime * 1000f);
+            float frameMs = Time.unscaledDeltaTime * 1000f;
+            frameTimes.Add(frameMs);
+            if (benchmark && frameMs > report.maxMs)
+            {
+                report.maxMs = frameMs;
+                report.slowestFrameCombatSeconds = Time.realtimeSinceStartup - combatStarted;
+                report.slowestFramePhase = stage.Match.Phase.ToString();
+            }
         }
 
         if (Time.realtimeSinceStartup < nextSample)
@@ -153,7 +177,7 @@ public sealed class SiegeGameplayPlayerChecks : MonoBehaviour
         }
 
         nextSample = Time.realtimeSinceStartup + 1f;
-        report.samples.Add(new Sample { seconds = Time.realtimeSinceStartup - started, wave = stage.Match.Wave, phase = stage.Match.Phase.ToString(), enemyCockpits = Enemies().Length, units = ControlUnit.RuntimeUnits.Count(unit => unit != null && unit.gameObject.scene == stage.gameObject.scene), blocks = stage.Base?.Building != null ? stage.Base.Building.Blocks.Count : 0, memoryBytes = Profiler.GetTotalAllocatedMemoryLong(), coins = stage.Match.Coins, recycled = stage.Cleanup != null ? stage.Cleanup.RetiredGroups : 0 });
+        report.samples.Add(new Sample { seconds = Time.realtimeSinceStartup - started, wave = stage.Match.Wave, phase = stage.Match.Phase.ToString(), enemyCockpits = benchmark ? -1 : Enemies().Length, registeredAttackers = stage.Match.ActiveAttackers, units = ControlUnit.RuntimeUnits.Count(unit => unit != null && unit.gameObject.scene == stage.gameObject.scene), blocks = stage.Base?.Building != null ? stage.Base.Building.Blocks.Count : 0, memoryBytes = Profiler.GetTotalAllocatedMemoryLong(), coins = stage.Match.Coins, recycled = stage.Cleanup != null ? stage.Cleanup.RetiredGroups : 0 });
         Save();
     }
 
@@ -163,6 +187,19 @@ public sealed class SiegeGameplayPlayerChecks : MonoBehaviour
         yield return null;
         MainMenuController menu = Object.FindAnyObjectByType<MainMenuController>();
         Check(menu != null && menu.MenuVisible, "real standalone main menu is visible");
+        if (benchmark)
+        {
+            // The menu applies local quality/window preferences at startup. Use transient
+            // overrides afterwards so each run exercises the same render configuration.
+            int quality = Array.IndexOf(QualitySettings.names, "PC");
+            Check(quality >= 0, "project PC quality level exists");
+            QualitySettings.SetQualityLevel(quality);
+            Screen.SetResolution(1280, 720, FullScreenMode.Windowed);
+            QualitySettings.vSyncCount = 0;
+            Application.targetFrameRate = 120;
+            yield return null;
+        }
+
         if (roof)
         {
             SiegeConstructionSettings settings = Get<SiegeConstructionSettings>(menu, "siegeSettings");
@@ -243,7 +280,29 @@ public sealed class SiegeGameplayPlayerChecks : MonoBehaviour
         Check(
             stage.Match.Coins == coins - option.Price && entry.IsAlive,
             "deployment debits the actual quote exactly once");
+        if (benchmark)
+        {
+            WeatherEventDirector weather = Get<WeatherEventDirector>(stage, "weather");
+            Check(weather != null, "first-wave weather director exists");
+            Set(weather, "random", new System.Random(BenchmarkSeed));
+            UnityEngine.Random.InitState(BenchmarkSeed);
+            report.benchmarkVersion = 1;
+            report.randomSeed = BenchmarkSeed;
+            report.spawnSeed = stage.Settings.SpawnSeed;
+            report.quality = QualitySettings.names[QualitySettings.GetQualityLevel()];
+            report.gpu = SystemInfo.graphicsDeviceName;
+            report.windowed = Screen.fullScreenMode == FullScreenMode.Windowed;
+            report.width = Screen.width;
+            report.height = Screen.height;
+            Transform view = CameraController.instance.transform;
+            report.cameraPosition = view.position;
+            report.cameraEuler = view.eulerAngles;
+            // Size before timing so growing the diagnostic buffer cannot create long frames.
+            frameTimes.Capacity = Mathf.CeilToInt(seconds * 150f);
+        }
+
         Check(stage.BeginWave(), "production stage starts wave and guidance");
+        combatStarted = Time.realtimeSinceStartup;
         report.phase = "combat";
         Save();
         float end = Time.realtimeSinceStartup + seconds;
@@ -262,8 +321,8 @@ public sealed class SiegeGameplayPlayerChecks : MonoBehaviour
                 Capture("launched");
             }
 
-            Cockpit[] enemies = Enemies();
-            enemyObserved |= enemies.Length > 0;
+            Cockpit[] enemies = benchmark ? Array.Empty<Cockpit>() : Enemies();
+            enemyObserved |= benchmark ? stage.Match.ActiveAttackers > 0 : enemies.Length > 0;
             if (!soak && launchObserved && stage.Match.Phase == SiegePhase.Battle)
             {
                 foreach (Cockpit enemy in enemies)
@@ -362,6 +421,11 @@ public sealed class SiegeGameplayPlayerChecks : MonoBehaviour
 
     private void Capture(string label)
     {
+        if (benchmark)
+        {
+            return;
+        }
+
         ScreenCapture.CaptureScreenshot(Path.Combine(Path.GetDirectoryName(output), Path.GetFileNameWithoutExtension(output) + "-" + label + ".png"));
     }
 
@@ -389,6 +453,11 @@ public sealed class SiegeGameplayPlayerChecks : MonoBehaviour
 
     private void Save()
     {
+        if (benchmark && !finished && report.phase == "combat")
+        {
+            return;
+        }
+
         report.elapsed = Time.realtimeSinceStartup - started;
         File.WriteAllText(output, JsonUtility.ToJson(report, true));
     }
@@ -405,6 +474,8 @@ public sealed class SiegeGameplayPlayerChecks : MonoBehaviour
             report.medianMs = frameTimes[frameTimes.Count / 2];
             report.p95Ms = frameTimes[Mathf.Min(frameTimes.Count - 1, Mathf.FloorToInt(frameTimes.Count * .95f))];
             report.p99Ms = frameTimes[Mathf.Min(frameTimes.Count - 1, Mathf.FloorToInt(frameTimes.Count * .99f))];
+            report.maxMs = frameTimes[frameTimes.Count - 1];
+            report.framesOver60FpsBudget = frameTimes.Count(frameMs => frameMs > 1000f / 60f);
         }
 
         Save();

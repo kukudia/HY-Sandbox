@@ -1,0 +1,285 @@
+{
+  "unity": "6000.6.8f1",
+  "cpu": "Intel Core Ultra 5 225H",
+  "gpu": "GeForce RTX 3070",
+  "method": "Development Player, filtered to calling main thread. Sum of previous-frame samples over the fixture window, totals in ms. Parent and child may overlap. Zero calls means no usable timing.",
+  "assemblySHA256": "6F654B48918D9A3C2C5E8A1F44BB4E76B4ADDF5B60320AABDE97A25373E51385",
+  "samples": [
+    {
+      "perSide": 5,
+      "frames": 1857,
+      "seconds": 22.004389699999997,
+      "fixedSteps": 1100,
+      "visibleMinimum": 10,
+      "blueMinimum": 5,
+      "redMinimum": 5,
+      "damagedModules": 184,
+      "timings": [
+        {
+          "name": "PlayerLoop",
+          "available": true,
+          "totalMs": 21983.573999999997,
+          "calls": 1856
+        },
+        {
+          "name": "FixedUpdate.PhysicsFixedUpdate",
+          "available": true,
+          "totalMs": 534.2201999999994,
+          "calls": 1100
+        },
+        {
+          "name": "FixedUpdate.ScriptRunBehaviourFixedUpdate",
+          "available": true,
+          "totalMs": 3692.3879000000043,
+          "calls": 1100
+        },
+        {
+          "name": "Update.ScriptRunBehaviourUpdate",
+          "available": true,
+          "totalMs": 5135.177400000004,
+          "calls": 1856
+        },
+        {
+          "name": "PreLateUpdate.ScriptRunBehaviourLateUpdate",
+          "available": true,
+          "totalMs": 1491.638199999997,
+          "calls": 1857
+        },
+        {
+          "name": "RenderPipelineManager.DoRenderLoop_Internal",
+          "available": true,
+          "totalMs": 0.0,
+          "calls": 0
+        },
+        {
+          "name": "Gfx.WaitForPresentOnGfxThread",
+          "available": true,
+          "totalMs": 6.732699999999975,
+          "calls": 1857
+        },
+        {
+          "name": "HY.Navigation.HullBounds",
+          "available": true,
+          "totalMs": 727.7330999999996,
+          "calls": 11894
+        },
+        {
+          "name": "HY.Navigation.OverlapEscape",
+          "available": true,
+          "totalMs": 1022.8363000000008,
+          "calls": 10350
+        },
+        {
+          "name": "HY.Navigation.ObstacleCast",
+          "available": true,
+          "totalMs": 559.0764999999997,
+          "calls": 20000
+        },
+        {
+          "name": "HY.Flight.AvailableAcceleration",
+          "available": true,
+          "totalMs": 11.933699999999991,
+          "calls": 2375
+        },
+        {
+          "name": "HY.Enemy.TargetSearch",
+          "available": true,
+          "totalMs": 9.442900000000012,
+          "calls": 845
+        },
+        {
+          "name": "HY.Enemy.Avoidance",
+          "available": true,
+          "totalMs": 724.6940999999996,
+          "calls": 438
+        },
+        {
+          "name": "HY.Enemy.PathReplan",
+          "available": true,
+          "totalMs": 56.6023,
+          "calls": 115
+        },
+        {
+          "name": "HY.Enemy.Prediction",
+          "available": true,
+          "totalMs": 36.915700000000015,
+          "calls": 438
+        },
+        {
+          "name": "HY.Enemy.Propulsion",
+          "available": true,
+          "totalMs": 2213.8387999999977,
+          "calls": 11000
+        },
+        {
+          "name": "HY.Turret.Search",
+          "available": true,
+          "totalMs": 48.7094,
+          "calls": 2192
+        },
+        {
+          "name": "HY.Turret.AimAndFire",
+          "available": true,
+          "totalMs": 157.99219999999985,
+          "calls": 3788
+        },
+        {
+          "name": "HY.Projectile.ResolveHit",
+          "available": true,
+          "totalMs": 41.21630000000002,
+          "calls": 359
+        },
+        {
+          "name": "Physics.Simulate",
+          "available": true,
+          "totalMs": 413.48300000000006,
+          "calls": 1100
+        },
+        {
+          "name": "Physics.FetchResults",
+          "available": true,
+          "totalMs": 0.0,
+          "calls": 0
+        }
+      ]
+    },
+    {
+      "perSide": 10,
+      "frames": 634,
+      "seconds": 22.010879900000003,
+      "fixedSteps": 1103,
+      "visibleMinimum": 20,
+      "blueMinimum": 10,
+      "redMinimum": 10,
+      "damagedModules": 474,
+      "timings": [
+        {
+          "name": "PlayerLoop",
+          "available": true,
+          "totalMs": 21972.343799999977,
+          "calls": 633
+        },
+        {
+          "name": "FixedUpdate.PhysicsFixedUpdate",
+          "available": true,
+          "totalMs": 942.2071000000011,
+          "calls": 1101
+        },
+        {
+          "name": "FixedUpdate.ScriptRunBehaviourFixedUpdate",
+          "available": true,
+          "totalMs": 10772.8514,
+          "calls": 1101
+        },
+        {
+          "name": "Update.ScriptRunBehaviourUpdate",
+          "available": true,
+          "totalMs": 3345.237900000001,
+          "calls": 633
+        },
+        {
+          "name": "PreLateUpdate.ScriptRunBehaviourLateUpdate",
+          "available": true,
+          "totalMs": 942.2897999999996,
+          "calls": 634
+        },
+        {
+          "name": "RenderPipelineManager.DoRenderLoop_Internal",
+          "available": true,
+          "totalMs": 0.0,
+          "calls": 0
+        },
+        {
+          "name": "Gfx.WaitForPresentOnGfxThread",
+          "available": true,
+          "totalMs": 2.614499999999998,
+          "calls": 634
+        },
+        {
+          "name": "HY.Navigation.HullBounds",
+          "available": true,
+          "totalMs": 1279.0273999999995,
+          "calls": 23776
+        },
+        {
+          "name": "HY.Navigation.OverlapEscape",
+          "available": true,
+          "totalMs": 4959.328399999993,
+          "calls": 19854
+        },
+        {
+          "name": "HY.Navigation.ObstacleCast",
+          "available": true,
+          "totalMs": 1389.3390000000006,
+          "calls": 40491
+        },
+        {
+          "name": "HY.Flight.AvailableAcceleration",
+          "available": true,
+          "totalMs": 18.972500000000004,
+          "calls": 4858
+        },
+        {
+          "name": "HY.Enemy.TargetSearch",
+          "available": true,
+          "totalMs": 27.368300000000023,
+          "calls": 1691
+        },
+        {
+          "name": "HY.Enemy.Avoidance",
+          "available": true,
+          "totalMs": 2357.288899999999,
+          "calls": 878
+        },
+        {
+          "name": "HY.Enemy.PathReplan",
+          "available": true,
+          "totalMs": 106.90209999999996,
+          "calls": 224
+        },
+        {
+          "name": "HY.Enemy.Prediction",
+          "available": true,
+          "totalMs": 161.5462,
+          "calls": 878
+        },
+        {
+          "name": "HY.Enemy.Propulsion",
+          "available": true,
+          "totalMs": 7125.378900000001,
+          "calls": 22020
+        },
+        {
+          "name": "HY.Turret.Search",
+          "available": true,
+          "totalMs": 64.7081,
+          "calls": 2105
+        },
+        {
+          "name": "HY.Turret.AimAndFire",
+          "available": true,
+          "totalMs": 205.69469999999995,
+          "calls": 5852
+        },
+        {
+          "name": "HY.Projectile.ResolveHit",
+          "available": true,
+          "totalMs": 58.69669999999999,
+          "calls": 502
+        },
+        {
+          "name": "Physics.Simulate",
+          "available": true,
+          "totalMs": 734.0055999999992,
+          "calls": 1101
+        },
+        {
+          "name": "Physics.FetchResults",
+          "available": true,
+          "totalMs": 0.0,
+          "calls": 0
+        }
+      ]
+    }
+  ]
+}

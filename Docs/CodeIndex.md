@@ -378,6 +378,8 @@ HY-Sandbox/
 │           │   │   ├── Meteor.cs
 │           │   │   └── MeteorShower.cs
 │           │   ├── Skirmish/
+│           │   │   ├── FleetScalePlayerChecks.cs
+│           │   │   ├── FleetScaleTimings.cs
 │           │   │   ├── SkirmishHud.cs
 │           │   │   ├── SkirmishMatch.cs
 │           │   │   └── Diagnostics/
@@ -4515,6 +4517,31 @@ HY-Sandbox/
 | SkirmishNavigationDebug | [`void OnGUI()`](../Assets/Scripts/Features/Combat/Skirmish/Diagnostics/SkirmishNavigationDebug.cs#L84) | private |
 | SkirmishNavigationDebug | [`void OnDrawGizmos()`](../Assets/Scripts/Features/Combat/Skirmish/Diagnostics/SkirmishNavigationDebug.cs#L140) | private |
 
+## Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs
+
+// 职责：显式独立版基准用同一舰型和固定镜头测量两支舰队的装配与稳定交战。 // 入口：命令行 -fleet-scale-report <json> -fleet-scale-side 1|5|10；复用正式 AI、物理和武器。
+
+| 类型 | 方法签名 | 可见性 |
+| --- | --- | --- |
+| FleetScalePlayerChecks | [`void Initialize()`](../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L67) | private static |
+| FleetScalePlayerChecks | [`void SceneLoaded(Scene scene, LoadSceneMode mode)`](../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L96) | private |
+| FleetScalePlayerChecks | [`void Update()`](../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L128) | private |
+| FleetScalePlayerChecks | [`void Deploy()`](../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L193) | private |
+| FleetScalePlayerChecks | [`void FixedUpdate()`](../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L244) | private |
+| FleetScalePlayerChecks | [`void Census()`](../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L252) | private |
+| FleetScalePlayerChecks | [`void Evaluate()`](../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L284) | private |
+| FleetScalePlayerChecks | [`void OnLog(string message, string stack, LogType type)`](../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L323) | private |
+| FleetScalePlayerChecks | [`void Finish()`](../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L331) | private |
+
+## Assets/Scripts/Features/Combat/Skirmish/FleetScaleTimings.cs
+
+// 职责：汇总独立开发版多舰采样窗口内的主线程耗时。 // 入口：FleetScalePlayerChecks 在显式指定 -fleet-scale-markers 时创建、采集与释放。
+
+| 类型 | 方法签名 | 可见性 |
+| --- | --- | --- |
+| FleetScaleTimings | [`void Sample()`](../Assets/Scripts/Features/Combat/Skirmish/FleetScaleTimings.cs#L70) | internal |
+| FleetScaleTimings | [`void Stop()`](../Assets/Scripts/Features/Combat/Skirmish/FleetScaleTimings.cs#L83) | internal |
+
 ## Assets/Scripts/Features/Combat/Skirmish/SkirmishHud.cs
 
 // 职责：显示自动对战轮次、十槽位阵容和击杀列表，复用探索模式击杀提示表现。 // 入口：SetState() / ShowKill() / ResetRound()；UI引用由场景制作保存。
@@ -5256,11 +5283,11 @@ HY-Sandbox/
 | NavigationObstacleQuery | [`void BeginQuery()`](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L54) | internal |
 | NavigationObstacleQuery | [`void UpdateHull(Bounds bounds)`](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L59) | internal |
 | NavigationObstacleQuery | [`void ClearOverlap()`](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L65) | internal |
-| NavigationObstacleQuery | [`bool Cast(Vector3 direction, float range, out RaycastHit nearest)`](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L71) | internal |
-| NavigationObstacleQuery | [`bool TryGetOverlapEscape(out Vector3 escape)`](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L158) | internal |
-| NavigationObstacleQuery | [`Bounds CurrentBounds()`](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L240) | private |
-| NavigationObstacleQuery | [`bool IsIgnored(Collider collider)`](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L247) | private |
-| NavigationObstacleQuery | [`bool ShouldIgnoreCollider(Collider collider)`](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L263) | private |
+| NavigationObstacleQuery | [`bool Cast(Vector3 direction, float range, out RaycastHit nearest)`](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L72) | internal |
+| NavigationObstacleQuery | [`bool TryGetOverlapEscape(out Vector3 escape)`](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L161) | internal |
+| NavigationObstacleQuery | [`Bounds CurrentBounds()`](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L244) | private |
+| NavigationObstacleQuery | [`bool IsIgnored(Collider collider)`](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L251) | private |
+| NavigationObstacleQuery | [`bool ShouldIgnoreCollider(Collider collider)`](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L267) | private |
 
 ## Assets/Scripts/Features/Navigation/NavigationAvoidanceResult.cs
 
@@ -5301,11 +5328,11 @@ HY-Sandbox/
 | NavigationObstacleClimb | [`bool CanPass( PhysicsScene physics, Bounds bounds, Vector3 direction, float distance, float deltaHeight, LayerMask layers, ControlUnit unit)`](../Assets/Scripts/Features/Navigation/Planning/NavigationObstacleClimb.cs#L143) | private |
 | NavigationObstacleClimb | [`float ForwardRatio( ControlUnit owner, Vector3 direction, float targetHeight, float cruiseSpeed, float clearance, float lead, LayerMask layers)`](../Assets/Scripts/Features/Navigation/Planning/NavigationObstacleClimb.cs#L170) | internal |
 | NavigationObstacleClimb | [`bool CanLowerTo(ControlUnit unit, float targetHeight, Vector3 direction, float distance, LayerMask layers)`](../Assets/Scripts/Features/Navigation/Planning/NavigationObstacleClimb.cs#L228) | internal |
-| NavigationObstacleClimb | [`Bounds GetHullBounds(ControlUnit unit)`](../Assets/Scripts/Features/Navigation/Planning/NavigationObstacleClimb.cs#L242) | internal |
-| NavigationObstacleClimb | [`bool Blocked( PhysicsScene physics, Vector3 center, Vector3 extents, Vector3 direction, float distance, LayerMask layers, ControlUnit owner)`](../Assets/Scripts/Features/Navigation/Planning/NavigationObstacleClimb.cs#L274) | private |
-| NavigationObstacleClimb | [`int Cast( PhysicsScene physics, Vector3 center, Vector3 extents, Vector3 direction, float distance, LayerMask layers)`](../Assets/Scripts/Features/Navigation/Planning/NavigationObstacleClimb.cs#L311) | private |
-| NavigationObstacleClimb | [`bool IsGeometry(Collider collider, ControlUnit owner)`](../Assets/Scripts/Features/Navigation/Planning/NavigationObstacleClimb.cs#L341) | private static |
-| NavigationObstacleClimb | [`bool IsMoving(Rigidbody body)`](../Assets/Scripts/Features/Navigation/Planning/NavigationObstacleClimb.cs#L347) | private static |
+| NavigationObstacleClimb | [`Bounds GetHullBounds(ControlUnit unit)`](../Assets/Scripts/Features/Navigation/Planning/NavigationObstacleClimb.cs#L243) | internal |
+| NavigationObstacleClimb | [`bool Blocked( PhysicsScene physics, Vector3 center, Vector3 extents, Vector3 direction, float distance, LayerMask layers, ControlUnit owner)`](../Assets/Scripts/Features/Navigation/Planning/NavigationObstacleClimb.cs#L276) | private |
+| NavigationObstacleClimb | [`int Cast( PhysicsScene physics, Vector3 center, Vector3 extents, Vector3 direction, float distance, LayerMask layers)`](../Assets/Scripts/Features/Navigation/Planning/NavigationObstacleClimb.cs#L313) | private |
+| NavigationObstacleClimb | [`bool IsGeometry(Collider collider, ControlUnit owner)`](../Assets/Scripts/Features/Navigation/Planning/NavigationObstacleClimb.cs#L343) | private static |
+| NavigationObstacleClimb | [`bool IsMoving(Rigidbody body)`](../Assets/Scripts/Features/Navigation/Planning/NavigationObstacleClimb.cs#L349) | private static |
 
 ## Assets/Scripts/Features/Navigation/Prediction/NavigationPrediction.cs
 
@@ -6670,22 +6697,22 @@ HY-Sandbox/
 
 ## Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs
 
-// 职责：仅显式命令行参数启用新版菜单到Siege的独立Player闭环和自然战斗观察，不写玩家蓝图。 // 入口：Initialize()；smoke明确施加真实伤害，soak只观察自然战斗；两类结果分开报告。
+// 职责：仅显式命令行参数启用新版菜单到Siege的独立Player闭环和自然战斗观察，不写玩家蓝图。 // 入口：Initialize()；smoke施加伤害，soak观察自然战斗，benchmark固定场景并在战斗结束后写盘。
 
 | 类型 | 方法签名 | 可见性 |
 | --- | --- | --- |
-| SiegeGameplayPlayerChecks | [`void Initialize()`](../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L68) | private static |
-| SiegeGameplayPlayerChecks | [`void Update()`](../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L112) | private |
-| SiegeGameplayPlayerChecks | [`void LateUpdate()`](../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L138) | private |
-| SiegeGameplayPlayerChecks | [`IEnumerator Run()`](../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L160) | private |
-| SiegeGameplayPlayerChecks | [`Cockpit[] Enemies()`](../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L348) | private |
-| SiegeGameplayPlayerChecks | [`T Get(object owner, string field)`](../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L353) | private static |
-| SiegeGameplayPlayerChecks | [`void Set(object owner, string field, object value)`](../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L358) | private static |
-| SiegeGameplayPlayerChecks | [`void Capture(string label)`](../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L363) | private |
-| SiegeGameplayPlayerChecks | [`void Check(bool success, string name)`](../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L368) | private |
-| SiegeGameplayPlayerChecks | [`void CaptureError(string message, string stack, LogType type)`](../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L379) | private |
-| SiegeGameplayPlayerChecks | [`void Save()`](../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L390) | private |
-| SiegeGameplayPlayerChecks | [`void Finish()`](../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L396) | private |
+| SiegeGameplayPlayerChecks | [`void Initialize()`](../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L84) | private static |
+| SiegeGameplayPlayerChecks | [`void Update()`](../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L129) | private |
+| SiegeGameplayPlayerChecks | [`void LateUpdate()`](../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L155) | private |
+| SiegeGameplayPlayerChecks | [`IEnumerator Run()`](../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L184) | private |
+| SiegeGameplayPlayerChecks | [`Cockpit[] Enemies()`](../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L407) | private |
+| SiegeGameplayPlayerChecks | [`T Get(object owner, string field)`](../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L412) | private static |
+| SiegeGameplayPlayerChecks | [`void Set(object owner, string field, object value)`](../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L417) | private static |
+| SiegeGameplayPlayerChecks | [`void Capture(string label)`](../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L422) | private |
+| SiegeGameplayPlayerChecks | [`void Check(bool success, string name)`](../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L432) | private |
+| SiegeGameplayPlayerChecks | [`void CaptureError(string message, string stack, LogType type)`](../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L443) | private |
+| SiegeGameplayPlayerChecks | [`void Save()`](../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L454) | private |
+| SiegeGameplayPlayerChecks | [`void Finish()`](../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L465) | private |
 
 ## Assets/Scripts/Features/Siege/Workshop/SiegeWorkshop.cs
 

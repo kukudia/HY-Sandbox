@@ -1,5 +1,9 @@
 # HY-Sandbox 开发入口
 
+## 新功能的性能对照（2026-12-02）
+
+Windows 独立版的 [舰数对照](Docs/Validation/2026-12-02-fleet-scale.md) 记录同舰型 1v1、5v5、10v10 的规模曲线。[Siege 首波基线](Docs/Validation/2026-12-02-siege-baseline.md) 用于比较开波、起飞和首轮敌舰生成。改动仅发生在整备、特定天气或集中断裂时，应在对应阶段单独取样。[风险登记 R44](Docs/ProjectRiskRegister.md#r44) 记录了本轮战斗、导航和整备 UI 的审查结果，以及按舰体规模复测炮弹的入口。
+
 ## 下拉菜单首帧点击（2026-11-25）
 
 主菜单、建造、Siege、建筑编辑器和共享战斗 HUD 的 uGUI 下拉菜单使用 `ReadyDropdown`，在启用时准备原生淡入淡出。场景和 Prefab 保留组件 ID、选项、模板和回调。编辑器制作入口使用 `DropdownTemplateAuthoring.Create` 创建同一类型。
