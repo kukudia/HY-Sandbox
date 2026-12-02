@@ -1,5 +1,5 @@
 // 职责：显式独立版基准用同一舰型和固定镜头测量两支舰队的装配与稳定交战。
-// 入口：命令行 -fleet-scale-report <json> -fleet-scale-side 1|5|10；复用正式 AI、物理和武器。
+// 入口：命令行 -fleet-scale-report <json> -fleet-scale-side 1|5|10；可追加 -fleet-rvo-route 测真实推进。
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -36,6 +36,17 @@ public sealed class FleetScalePlayerChecks : MonoBehaviour
         public int visibleMinimum;
         public int damagedModules;
         public int fixedSteps;
+        public bool fleetRvo;
+        public int rvoPairs;
+        public int rvoCorrections;
+        public string route;
+        public bool routeCompleted;
+        public float minimumSeparation = 1000f;
+        public float blueRight;
+        public float redRight;
+        public float peakHeight;
+        public float crossingHullBottom;
+        public float finalHeight;
 #if DEVELOPMENT_BUILD || UNITY_EDITOR
         public FleetScaleTimings.Mark[] timings;
 #endif
@@ -53,6 +64,7 @@ public sealed class FleetScalePlayerChecks : MonoBehaviour
     private readonly List<Cockpit> pilots = new List<Cockpit>();
     private readonly List<Vector3> starts = new List<Vector3>();
     private readonly List<Durability> health = new List<Durability>();
+    private readonly List<ControlUnit> routeShips = new List<ControlUnit>();
 #if DEVELOPMENT_BUILD || UNITY_EDITOR
     private FleetScaleTimings timings;
 #endif
@@ -88,6 +100,18 @@ public sealed class FleetScalePlayerChecks : MonoBehaviour
         }
 
         probe.report.perSide = n;
+        int route = Array.IndexOf(args, "-fleet-rvo-route");
+        if (route >= 0 && route + 1 < args.Length)
+        {
+            probe.report.route = args[route + 1];
+            if (n != 1 || (probe.report.route != "head-on" && probe.report.route != "stacked" && probe.report.route != "wall"))
+            {
+                probe.report.errors.Add("Route fixtures require side 1 and head-on, stacked or wall.");
+                probe.Finish();
+                return;
+            }
+        }
+
         Application.logMessageReceived += probe.OnLog;
         SceneManager.sceneLoaded += probe.SceneLoaded;
         SceneManager.LoadScene("BattleAttract", LoadSceneMode.Single);
@@ -201,24 +225,33 @@ public sealed class FleetScalePlayerChecks : MonoBehaviour
         {
             int lane = (index / 2 + 1) * ((index % 2 == 0) ? 1 : -1);
             float x = index == 0 ? 0 : lane * 13f;
-            for (int team = 0; team < 2; team++)
+            for (int team = 0; team < (report.route == "wall" ? 1 : 2); team++)
             {
-                Vector3 pos = new Vector3(x, 22f, team == 0 ? -24f : 24f);
+                float height = report.route == "stacked" && team == 1 ? 40f : 22f;
+                Vector3 pos = new Vector3(x, height, team == 0 ? -24f : 24f);
                 Quaternion rot = Quaternion.Euler(0f, team == 0 ? 0f : 180f, 0f);
                 var ship = ModularUnitFactory.Spawn(
                     SiegeFleet.PrepareBlueprint(source, out _),
                     "Benchmark Finch",
                     pos,
                     rot,
-                    team == 0 ? UnitFaction.Player : UnitFaction.Enemy);
+                    team == 0 || report.route != null ? UnitFaction.Player : UnitFaction.Enemy);
                 ship.cockpit.SetControlMode(UnitControlMode.Autonomous);
                 ship.RefreshChildren();
                 EnemyController ai = ship.GetComponent<EnemyController>();
                 ai.detectionRange = 800f;
                 ai.ConfigureDebugDisplay(false, false);
+                if (report.route != null)
+                {
+                    var anchor = new GameObject("Route finish").transform;
+                    anchor.position = new Vector3(x, height, team == 0 ? 44f : -44f);
+                    ai.SetGuardAnchor(anchor, 1f);
+                    routeShips.Add(ship);
+                }
+
                 foreach (Turret turret in ship.GetComponentsInChildren<Turret>())
                 {
-                    turret.SetStarted(true);
+                    turret.SetStarted(report.route == null);
                     report.turrets++;
                 }
 
@@ -236,6 +269,13 @@ public sealed class FleetScalePlayerChecks : MonoBehaviour
             }
         }
 
+        if (report.route == "wall")
+        {
+            GameObject wall = new GameObject("Flyover test wall");
+            wall.transform.position = new Vector3(0f, 14f, 0f);
+            wall.AddComponent<BoxCollider>().size = new Vector3(65f, 28f, 3f);
+        }
+
         Physics.SyncTransforms();
         report.deploymentMs = watch.Elapsed.TotalMilliseconds;
         warmUntil = Time.realtimeSinceStartupAsDouble + WarmSeconds;
@@ -243,10 +283,44 @@ public sealed class FleetScalePlayerChecks : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (routeShips.Count > 0 && !finished)
+        {
+            ObserveRoute();
+        }
+
         if (sampleStart != 0 && !finished)
         {
             report.fixedSteps++;
         }
+    }
+
+    private void ObserveRoute()
+    {
+        Vector3 blue = routeShips[0].transform.position;
+        report.peakHeight = Mathf.Max(report.peakHeight, blue.y);
+        report.finalHeight = blue.y;
+        if (routeShips.Count == 1)
+        {
+            if (Mathf.Abs(blue.z) < 1.5f && routeShips[0].TryGetTargetBounds(out Bounds hull))
+            {
+                Transform pose = routeShips[0].transform;
+                float halfHeight = Mathf.Abs(pose.TransformVector(Vector3.right * hull.extents.x).y) + Mathf.Abs(pose.TransformVector(Vector3.up * hull.extents.y).y) + Mathf.Abs(pose.TransformVector(Vector3.forward * hull.extents.z).y);
+                report.crossingHullBottom = Mathf.Max(report.crossingHullBottom, pose.TransformPoint(hull.center).y - halfHeight);
+            }
+
+            report.routeCompleted |= blue.z > 27f;
+            return;
+        }
+
+        Vector3 red = routeShips[1].transform.position;
+        report.minimumSeparation = Mathf.Min(report.minimumSeparation, Vector3.Distance(blue, red));
+        if (blue.z < red.z && Mathf.Abs(blue.z - red.z) < 18f)
+        {
+            report.blueRight = Mathf.Max(report.blueRight, blue.x);
+            report.redRight = Mathf.Max(report.redRight, -red.x);
+        }
+
+        report.routeCompleted |= blue.z > 27f && red.z < -27f;
     }
 
     private void Census()
@@ -314,7 +388,14 @@ public sealed class FleetScalePlayerChecks : MonoBehaviour
         report.graphics = SystemInfo.graphicsDeviceType.ToString();
         report.cpu = SystemInfo.processorType;
         report.quality = QualitySettings.names[QualitySettings.GetQualityLevel()];
-        if (report.blueMinimum != report.perSide || report.redMinimum != report.perSide || report.fixedSteps == 0 || report.damagedModules == 0)
+        if (report.route != null)
+        {
+            if (report.fixedSteps == 0)
+            {
+                report.errors.Add("Route fixture did not run.");
+            }
+        }
+        else if (report.blueMinimum != report.perSide || report.redMinimum != report.perSide || report.fixedSteps == 0 || report.damagedModules == 0)
         {
             report.errors.Add("Fleet, physics or combat activity did not meet the fixed workload.");
         }
@@ -330,6 +411,9 @@ public sealed class FleetScalePlayerChecks : MonoBehaviour
 
     private void Finish()
     {
+        report.fleetRvo = FleetReciprocalAvoidance.Enabled;
+        report.rvoPairs = FleetReciprocalAvoidance.PairCount;
+        report.rvoCorrections = FleetReciprocalAvoidance.CorrectionCount;
         finished = true;
 #if DEVELOPMENT_BUILD || UNITY_EDITOR
         timings?.Stop();

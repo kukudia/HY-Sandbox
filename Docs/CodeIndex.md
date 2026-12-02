@@ -462,6 +462,7 @@ HY-Sandbox/
 │           │   ├── Prediction/
 │           │   │   └── NavigationPrediction.cs
 │           │   └── Vessels/
+│           │       ├── FleetReciprocalAvoidance.cs
 │           │       ├── VesselNavigation.cs
 │           │       └── VesselNavigationSettings.cs
 │           ├── Performance/
@@ -4328,22 +4329,22 @@ HY-Sandbox/
 | EnemyController | [`Vector3 PredictMovement(Vector3 proposed)`](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L385) | private |
 | EnemyController | [`float GetMovementInterval()`](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L422) | private |
 | EnemyController | [`Vector3 GetReferenceVelocity()`](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L427) | private |
-| EnemyController | [`bool IsHoverConfigurationRefreshDue()`](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L455) | private |
-| EnemyController | [`void UpdatePropulsionInputIfNeeded()`](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L460) | private |
-| EnemyController | [`void UpdatePropulsionInput()`](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L471) | private |
-| EnemyController | [`Vector3 StabilizeDirection(Vector3 candidate)`](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L486) | private |
-| EnemyController | [`void SetGuardAnchor(Transform anchor, float radius)`](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L527) | public |
-| EnemyController | [`void SetPriorityTarget(ControlUnit targetUnit)`](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L535) | public |
-| EnemyController | [`ControlUnit FindNearestOpponent()`](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L543) | private |
-| EnemyController | [`bool IsValidOpponent(ControlUnit candidate)`](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L595) | private |
-| EnemyController | [`void OnDisable()`](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L610) | private |
-| EnemyController | [`void ConfigureHoverThrusters()`](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L637) | private |
-| EnemyController | [`float ConstrainDescent(float requested, Vector3 direction)`](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L684) | private |
-| EnemyController | [`float GetBaseHoverHeight()`](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L702) | private |
-| EnemyController | [`Vector3 GetStrafeDirection(Vector3 flatDirection)`](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L720) | private |
-| EnemyController | [`Vector3 ApplyObstacleAvoidance(Vector3 desiredMove, Vector3 targetDirection)`](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L737) | private |
-| EnemyController | [`void OnDrawGizmos()`](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L803) | private |
-| EnemyController | [`void DrawDebug()`](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L808) | private |
+| EnemyController | [`bool IsHoverConfigurationRefreshDue()`](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L456) | private |
+| EnemyController | [`void UpdatePropulsionInputIfNeeded()`](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L461) | private |
+| EnemyController | [`void UpdatePropulsionInput()`](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L472) | private |
+| EnemyController | [`Vector3 StabilizeDirection(Vector3 candidate)`](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L487) | private |
+| EnemyController | [`void SetGuardAnchor(Transform anchor, float radius)`](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L528) | public |
+| EnemyController | [`void SetPriorityTarget(ControlUnit targetUnit)`](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L536) | public |
+| EnemyController | [`ControlUnit FindNearestOpponent()`](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L544) | private |
+| EnemyController | [`bool IsValidOpponent(ControlUnit candidate)`](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L596) | private |
+| EnemyController | [`void OnDisable()`](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L611) | private |
+| EnemyController | [`void ConfigureHoverThrusters()`](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L639) | private |
+| EnemyController | [`float ConstrainDescent(float requested, Vector3 direction)`](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L686) | private |
+| EnemyController | [`float GetBaseHoverHeight()`](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L704) | private |
+| EnemyController | [`Vector3 GetStrafeDirection(Vector3 flatDirection)`](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L722) | private |
+| EnemyController | [`Vector3 ApplyObstacleAvoidance(Vector3 desiredMove, Vector3 targetDirection)`](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L739) | private |
+| EnemyController | [`void OnDrawGizmos()`](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L805) | private |
+| EnemyController | [`void DrawDebug()`](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L810) | private |
 
 ## Assets/Scripts/Features/Combat/Enemies/EnemyIdentity.cs
 
@@ -4519,19 +4520,20 @@ HY-Sandbox/
 
 ## Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs
 
-// 职责：显式独立版基准用同一舰型和固定镜头测量两支舰队的装配与稳定交战。 // 入口：命令行 -fleet-scale-report <json> -fleet-scale-side 1|5|10；复用正式 AI、物理和武器。
+// 职责：显式独立版基准用同一舰型和固定镜头测量两支舰队的装配与稳定交战。 // 入口：命令行 -fleet-scale-report <json> -fleet-scale-side 1|5|10；可追加 -fleet-rvo-route 测真实推进。
 
 | 类型 | 方法签名 | 可见性 |
 | --- | --- | --- |
-| FleetScalePlayerChecks | [`void Initialize()`](../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L67) | private static |
-| FleetScalePlayerChecks | [`void SceneLoaded(Scene scene, LoadSceneMode mode)`](../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L96) | private |
-| FleetScalePlayerChecks | [`void Update()`](../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L128) | private |
-| FleetScalePlayerChecks | [`void Deploy()`](../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L193) | private |
-| FleetScalePlayerChecks | [`void FixedUpdate()`](../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L244) | private |
-| FleetScalePlayerChecks | [`void Census()`](../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L252) | private |
-| FleetScalePlayerChecks | [`void Evaluate()`](../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L284) | private |
-| FleetScalePlayerChecks | [`void OnLog(string message, string stack, LogType type)`](../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L323) | private |
-| FleetScalePlayerChecks | [`void Finish()`](../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L331) | private |
+| FleetScalePlayerChecks | [`void Initialize()`](../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L79) | private static |
+| FleetScalePlayerChecks | [`void SceneLoaded(Scene scene, LoadSceneMode mode)`](../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L120) | private |
+| FleetScalePlayerChecks | [`void Update()`](../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L152) | private |
+| FleetScalePlayerChecks | [`void Deploy()`](../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L217) | private |
+| FleetScalePlayerChecks | [`void FixedUpdate()`](../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L284) | private |
+| FleetScalePlayerChecks | [`void ObserveRoute()`](../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L297) | private |
+| FleetScalePlayerChecks | [`void Census()`](../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L326) | private |
+| FleetScalePlayerChecks | [`void Evaluate()`](../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L358) | private |
+| FleetScalePlayerChecks | [`void OnLog(string message, string stack, LogType type)`](../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L404) | private |
+| FleetScalePlayerChecks | [`void Finish()`](../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L412) | private |
 
 ## Assets/Scripts/Features/Combat/Skirmish/FleetScaleTimings.cs
 
@@ -4539,8 +4541,8 @@ HY-Sandbox/
 
 | 类型 | 方法签名 | 可见性 |
 | --- | --- | --- |
-| FleetScaleTimings | [`void Sample()`](../Assets/Scripts/Features/Combat/Skirmish/FleetScaleTimings.cs#L70) | internal |
-| FleetScaleTimings | [`void Stop()`](../Assets/Scripts/Features/Combat/Skirmish/FleetScaleTimings.cs#L83) | internal |
+| FleetScaleTimings | [`void Sample()`](../Assets/Scripts/Features/Combat/Skirmish/FleetScaleTimings.cs#L71) | internal |
+| FleetScaleTimings | [`void Stop()`](../Assets/Scripts/Features/Combat/Skirmish/FleetScaleTimings.cs#L84) | internal |
 
 ## Assets/Scripts/Features/Combat/Skirmish/SkirmishHud.cs
 
@@ -5351,6 +5353,20 @@ HY-Sandbox/
 | NavigationPrediction | [`float Score(Outcome candidate, Vector3 desired)`](../Assets/Scripts/Features/Navigation/Prediction/NavigationPrediction.cs#L622) | private |
 | NavigationPrediction | [`float Clearance(Bounds bounds, Vector3 point)`](../Assets/Scripts/Features/Navigation/Prediction/NavigationPrediction.cs#L629) | private static |
 
+## Assets/Scripts/Features/Navigation/Vessels/FleetReciprocalAvoidance.cs
+
+// 职责：以固定频率为同高度航行的自治舰船提供 ORCA 水平速度建议。 // 入口：EnemyController 提交未修正航向；使用上一物理步的完整快照求解。
+
+| 类型 | 方法签名 | 可见性 |
+| --- | --- | --- |
+| FleetReciprocalAvoidance | [`void Initialize()`](../Assets/Scripts/Features/Navigation/Vessels/FleetReciprocalAvoidance.cs#L51) | private static |
+| FleetReciprocalAvoidance | [`void Remove(ControlUnit unit)`](../Assets/Scripts/Features/Navigation/Vessels/FleetReciprocalAvoidance.cs#L62) | internal static |
+| FleetReciprocalAvoidance | [`Vector3 Evaluate(ControlUnit unit, Bounds hull, Vector3 actual, Vector3 desired)`](../Assets/Scripts/Features/Navigation/Vessels/FleetReciprocalAvoidance.cs#L70) | internal static |
+| FleetReciprocalAvoidance | [`void Solve(float now)`](../Assets/Scripts/Features/Navigation/Vessels/FleetReciprocalAvoidance.cs#L116) | private static |
+| FleetReciprocalAvoidance | [`bool Threatens(Sample a, Sample b, Vector2 delta, Vector2 closing, float clearance)`](../Assets/Scripts/Features/Navigation/Vessels/FleetReciprocalAvoidance.cs#L201) | private static |
+| FleetReciprocalAvoidance | [`int CompareByX(Sample a, Sample b)`](../Assets/Scripts/Features/Navigation/Vessels/FleetReciprocalAvoidance.cs#L208) | private static |
+| FleetReciprocalAvoidance | [`RVO.Vector2 ToRvo(Vector2 value)`](../Assets/Scripts/Features/Navigation/Vessels/FleetReciprocalAvoidance.cs#L209) | private static |
+
 ## Assets/Scripts/Features/Navigation/Vessels/VesselNavigation.cs
 
 // 职责：组合整舰 A*、升降与动态预测，并复用 NavigationAvoidance 的绕行、脱困和速度安全约束。 // 入口：Evaluate() 降频选路；ConstrainVelocity() 逐物理步验证实际运动走廊；不写刚体。 // 生命周期：每艘友舰/敌舰独占实例；任务改变、禁用与回收均 Reset()。
@@ -5359,9 +5375,9 @@ HY-Sandbox/
 | --- | --- | --- |
 | VesselNavigation | [`void Reset()`](../Assets/Scripts/Features/Navigation/Vessels/VesselNavigation.cs#L26) | internal |
 | VesselNavigation | [`void ConfigureLocal(VesselNavigationSettings settings)`](../Assets/Scripts/Features/Navigation/Vessels/VesselNavigation.cs#L41) | private |
-| VesselNavigation | [`Vector3 ConstrainVelocity(ControlUnit unit, Vector3 desired, Vector3 velocity, float brakingAcceleration)`](../Assets/Scripts/Features/Navigation/Vessels/VesselNavigation.cs#L61) | internal |
-| VesselNavigation | [`Vector3 Evaluate( ControlUnit unit, Rigidbody movementBody, Vector3 desiredMove, Vector3 destination, bool navigationRequested, ControlUnit target, VesselNavigationSettings settings)`](../Assets/Scripts/Features/Navigation/Vessels/VesselNavigation.cs#L74) | internal |
-| VesselNavigation | [`bool TryClimbObstacle( ControlUnit unit, Vector3 desiredMove, float horizon, VesselNavigationSettings settings, out Vector3 movement)`](../Assets/Scripts/Features/Navigation/Vessels/VesselNavigation.cs#L188) | private |
+| VesselNavigation | [`Vector3 ConstrainVelocity( ControlUnit unit, Vector3 desired, Vector3 velocity, float brakingAcceleration, out Vector3 requested)`](../Assets/Scripts/Features/Navigation/Vessels/VesselNavigation.cs#L61) | internal |
+| VesselNavigation | [`Vector3 Evaluate( ControlUnit unit, Rigidbody movementBody, Vector3 desiredMove, Vector3 destination, bool navigationRequested, ControlUnit target, VesselNavigationSettings settings)`](../Assets/Scripts/Features/Navigation/Vessels/VesselNavigation.cs#L82) | internal |
+| VesselNavigation | [`bool TryClimbObstacle( ControlUnit unit, Vector3 desiredMove, float horizon, VesselNavigationSettings settings, out Vector3 movement)`](../Assets/Scripts/Features/Navigation/Vessels/VesselNavigation.cs#L196) | private |
 
 ## Assets/Scripts/Features/Navigation/Vessels/VesselNavigationSettings.cs
 

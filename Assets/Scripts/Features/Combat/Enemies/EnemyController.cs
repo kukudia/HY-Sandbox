@@ -426,7 +426,7 @@ public class EnemyController : MonoBehaviour
 
     private Vector3 GetReferenceVelocity()
     {
-        Vector3 velocity = movementBody != null ? Vector3.ProjectOnPlane(movementBody.linearVelocity, Vector3.up) : Vector3.zero;
+        Vector3 velocity = movementBody != null ? movementBody.linearVelocity : Vector3.zero;
         Vector3 targetVelocity = desiredMovementInput * cruiseSpeed;
         if (urgentAvoidance || targetVelocity.sqrMagnitude < 0.0001f)
         {
@@ -438,17 +438,18 @@ public class EnemyController : MonoBehaviour
             courseVelocity = FlightControlMath.StepCourse(courseVelocity, targetVelocity, courseTurnRate, courseAcceleration, Time.fixedDeltaTime);
         }
 
-        Vector3 safeVelocity = navigation.ConstrainVelocity(unit, courseVelocity, velocity, predictionBrakingAcceleration);
-        if ((safeVelocity - courseVelocity).sqrMagnitude > 0.0001f)
+        Vector3 safeVelocity = navigation.ConstrainVelocity(unit, courseVelocity, velocity, predictionBrakingAcceleration, out Vector3 requested);
+        if ((safeVelocity - requested).sqrMagnitude > 0.0001f)
         {
             urgentAvoidance = true;
             avoidingObstacle = true;
             predictiveBraking = true;
             obstacleSpeedRatio = 0f;
             courseVelocity = safeVelocity;
+            return safeVelocity;
         }
 
-        return courseVelocity;
+        return requested;
     }
 
     private static readonly Unity.Profiling.ProfilerMarker PropulsionMarker = new("HY.Enemy.Propulsion");
@@ -609,6 +610,7 @@ public class EnemyController : MonoBehaviour
 
     private void OnDisable()
     {
+        FleetReciprocalAvoidance.Remove(unit);
         configuredHoverThrusters = null;
         if (unit != null && !unit.AcceptsPlayerInput)
         {

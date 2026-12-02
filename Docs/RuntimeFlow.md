@@ -199,23 +199,23 @@ flowchart TD
 ```mermaid
 flowchart TD
     A["FleetScalePlayerChecks.Initialize()"]
-    click A "../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L67" "打开源码"
+    click A "../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L79" "打开源码"
     B["FleetScalePlayerChecks.SceneLoaded()"]
-    click B "../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L96" "打开源码"
+    click B "../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L120" "打开源码"
     C["FleetScalePlayerChecks.Update()"]
-    click C "../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L128" "打开源码"
+    click C "../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L152" "打开源码"
     D["FleetScalePlayerChecks.Deploy()"]
-    click D "../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L193" "打开源码"
+    click D "../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L217" "打开源码"
     E["ModularUnitFactory.Spawn()"]
     click E "../Assets/Scripts/Features/Simulation/Units/ModularUnitFactory.cs#L41" "打开源码"
     F["FleetScalePlayerChecks.Census()"]
-    click F "../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L252" "打开源码"
+    click F "../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L326" "打开源码"
     G["FleetScalePlayerChecks.Evaluate()"]
-    click G "../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L284" "打开源码"
+    click G "../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L358" "打开源码"
     H["FleetScalePlayerChecks.Finish()"]
-    click H "../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L331" "打开源码"
+    click H "../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L412" "打开源码"
     I["FleetScaleTimings.Sample()"]
-    click I "../Assets/Scripts/Features/Combat/Skirmish/FleetScaleTimings.cs#L70" "打开源码"
+    click I "../Assets/Scripts/Features/Combat/Skirmish/FleetScaleTimings.cs#L71" "打开源码"
     A -.->|加载场景| B
     B -.->|后续帧| C
     C --> D
@@ -226,23 +226,23 @@ flowchart TD
     C -->|仅诊断构建及参数| I
 ```
 
-- [FleetScalePlayerChecks.Initialize](../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L67)
+- [FleetScalePlayerChecks.Initialize](../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L79)
 <!-- source: Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs|Initialize -->
-- [FleetScalePlayerChecks.SceneLoaded](../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L96)
+- [FleetScalePlayerChecks.SceneLoaded](../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L120)
 <!-- source: Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs|SceneLoaded -->
-- [FleetScalePlayerChecks.Update](../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L128)
+- [FleetScalePlayerChecks.Update](../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L152)
 <!-- source: Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs|Update -->
-- [FleetScalePlayerChecks.Deploy](../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L193)
+- [FleetScalePlayerChecks.Deploy](../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L217)
 <!-- source: Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs|Deploy -->
 - [ModularUnitFactory.Spawn](../Assets/Scripts/Features/Simulation/Units/ModularUnitFactory.cs#L41)
 <!-- source: Assets/Scripts/Features/Simulation/Units/ModularUnitFactory.cs|Spawn -->
-- [FleetScalePlayerChecks.Census](../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L252)
+- [FleetScalePlayerChecks.Census](../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L326)
 <!-- source: Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs|Census -->
-- [FleetScalePlayerChecks.Evaluate](../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L284)
+- [FleetScalePlayerChecks.Evaluate](../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L358)
 <!-- source: Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs|Evaluate -->
-- [FleetScalePlayerChecks.Finish](../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L331)
+- [FleetScalePlayerChecks.Finish](../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L412)
 <!-- source: Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs|Finish -->
-- [FleetScaleTimings.Sample](../Assets/Scripts/Features/Combat/Skirmish/FleetScaleTimings.cs#L70)
+- [FleetScaleTimings.Sample](../Assets/Scripts/Features/Combat/Skirmish/FleetScaleTimings.cs#L71)
 <!-- source: Assets/Scripts/Features/Combat/Skirmish/FleetScaleTimings.cs|Sample -->
 
 ## 非凸浮岛接触与独立Player验证
@@ -3286,13 +3286,13 @@ flowchart TD
     G["NavigationAvoidance.ConstrainVelocity()"]
     click G "../Assets/Scripts/Features/Navigation/Local/NavigationAvoidance.cs#L267" "打开源码"
     H["VesselNavigation.Evaluate()"]
-    click H "../Assets/Scripts/Features/Navigation/Vessels/VesselNavigation.cs#L74" "打开源码"
+    click H "../Assets/Scripts/Features/Navigation/Vessels/VesselNavigation.cs#L82" "打开源码"
     I["NavigationLocalPath.TryFollow()"]
     click I "../Assets/Scripts/Features/Navigation/Planning/NavigationLocalPath.cs#L141" "打开源码"
     J["NavigationPrediction.Observe()"]
     click J "../Assets/Scripts/Features/Navigation/Prediction/NavigationPrediction.cs#L138" "打开源码"
     K["VesselNavigation.TryClimbObstacle()"]
-    click K "../Assets/Scripts/Features/Navigation/Vessels/VesselNavigation.cs#L188" "打开源码"
+    click K "../Assets/Scripts/Features/Navigation/Vessels/VesselNavigation.cs#L196" "打开源码"
     L["EnemyController.GetReferenceVelocity()"]
     click L "../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L427" "打开源码"
     M["VesselNavigation.ConstrainVelocity()"]
@@ -3303,6 +3303,10 @@ flowchart TD
     click O "../Assets/Scripts/Features/Navigation/Local/NavigationAvoidance.cs#L55" "打开源码"
     P["NavigationAvoidance.CheckProgress()"]
     click P "../Assets/Scripts/Features/Navigation/Local/NavigationAvoidance.cs#L169" "打开源码"
+    Q["FleetReciprocalAvoidance.Evaluate()"]
+    click Q "../Assets/Scripts/Features/Navigation/Vessels/FleetReciprocalAvoidance.cs#L70" "打开源码"
+    R["FleetReciprocalAvoidance.Solve()"]
+    click R "../Assets/Scripts/Features/Navigation/Vessels/FleetReciprocalAvoidance.cs#L116" "打开源码"
     A -->|目标变化或采样到期| B
     B --> E
     B --> D
@@ -3317,7 +3321,9 @@ flowchart TD
     H -->|路线跟随| I
     H --> K
     L --> M
-    M --> G
+    M -->|先取试验性水平速度| Q
+    Q -->|上一物理步快照，10 Hz| R
+    M -->|最终速度仍做走廊保护| G
     N --> O
 ```
 
@@ -3335,13 +3341,13 @@ flowchart TD
 <!-- source: Assets/Scripts/Features/Bots/Navigation/BotFlightMotion.cs|ApplyMovement -->
 - [NavigationAvoidance.ConstrainVelocity](../Assets/Scripts/Features/Navigation/Local/NavigationAvoidance.cs#L267)
 <!-- source: Assets/Scripts/Features/Navigation/Local/NavigationAvoidance.cs|ConstrainVelocity -->
-- [VesselNavigation.Evaluate](../Assets/Scripts/Features/Navigation/Vessels/VesselNavigation.cs#L74)
+- [VesselNavigation.Evaluate](../Assets/Scripts/Features/Navigation/Vessels/VesselNavigation.cs#L82)
 <!-- source: Assets/Scripts/Features/Navigation/Vessels/VesselNavigation.cs|Evaluate -->
 - [NavigationLocalPath.TryFollow](../Assets/Scripts/Features/Navigation/Planning/NavigationLocalPath.cs#L141)
 <!-- source: Assets/Scripts/Features/Navigation/Planning/NavigationLocalPath.cs|TryFollow -->
 - [NavigationPrediction.Observe](../Assets/Scripts/Features/Navigation/Prediction/NavigationPrediction.cs#L138)
 <!-- source: Assets/Scripts/Features/Navigation/Prediction/NavigationPrediction.cs|Observe -->
-- [VesselNavigation.TryClimbObstacle](../Assets/Scripts/Features/Navigation/Vessels/VesselNavigation.cs#L188)
+- [VesselNavigation.TryClimbObstacle](../Assets/Scripts/Features/Navigation/Vessels/VesselNavigation.cs#L196)
 <!-- source: Assets/Scripts/Features/Navigation/Vessels/VesselNavigation.cs|TryClimbObstacle -->
 - [EnemyController.GetReferenceVelocity](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L427)
 <!-- source: Assets/Scripts/Features/Combat/Enemies/EnemyController.cs|GetReferenceVelocity -->
@@ -3353,6 +3359,10 @@ flowchart TD
 <!-- source: Assets/Scripts/Features/Navigation/Local/NavigationAvoidance.cs|Reset -->
 - [NavigationAvoidance.CheckProgress](../Assets/Scripts/Features/Navigation/Local/NavigationAvoidance.cs#L169)
 <!-- source: Assets/Scripts/Features/Navigation/Local/NavigationAvoidance.cs|CheckProgress -->
+- [FleetReciprocalAvoidance.Evaluate](../Assets/Scripts/Features/Navigation/Vessels/FleetReciprocalAvoidance.cs#L70)
+<!-- source: Assets/Scripts/Features/Navigation/Vessels/FleetReciprocalAvoidance.cs|Evaluate -->
+- [FleetReciprocalAvoidance.Solve](../Assets/Scripts/Features/Navigation/Vessels/FleetReciprocalAvoidance.cs#L116)
+<!-- source: Assets/Scripts/Features/Navigation/Vessels/FleetReciprocalAvoidance.cs|Solve -->
 
 ## 维修、回收和移动 Home 返航
 
@@ -5901,13 +5911,13 @@ flowchart TD
     A["SiegeWaveDirector.Tick()"]
     click A "../Assets/Scripts/Features/Siege/Battle/SiegeWaveDirector.cs#L62" "打开源码"
     B["EnemyController.SetPriorityTarget()"]
-    click B "../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L535" "打开源码"
+    click B "../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L536" "打开源码"
     C["EnemyController.FixedUpdate()"]
     click C "../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L260" "打开源码"
     D["EnemyController.FindNearestOpponent()"]
-    click D "../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L543" "打开源码"
+    click D "../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L544" "打开源码"
     E["EnemyController.IsValidOpponent()"]
-    click E "../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L595" "打开源码"
+    click E "../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L596" "打开源码"
     F["EnemyController.CalculateDesiredMovement()"]
     click F "../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L340" "打开源码"
     G["ControlUnit.SetPropulsionInput()"]
@@ -5915,13 +5925,13 @@ flowchart TD
     H["EnemyController.GetApproachDirection()"]
     click H "../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L377" "打开源码"
     I["EnemyController.StabilizeDirection()"]
-    click I "../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L486" "打开源码"
+    click I "../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L487" "打开源码"
     J["EnemyController.ApplyObstacleAvoidance()"]
-    click J "../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L737" "打开源码"
+    click J "../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L739" "打开源码"
     K["NavigationObstacleClimb.TryGetHeight()"]
     click K "../Assets/Scripts/Features/Navigation/Planning/NavigationObstacleClimb.cs#L31" "打开源码"
     L["EnemyController.ConfigureHoverThrusters()"]
-    click L "../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L637" "打开源码"
+    click L "../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L639" "打开源码"
     M["NavigationObstacleClimb.Blocked()"]
     click M "../Assets/Scripts/Features/Navigation/Planning/NavigationObstacleClimb.cs#L276" "打开源码"
     Q["NavigationObstacleClimb.CanPass()"]
@@ -5933,7 +5943,7 @@ flowchart TD
     P["EnemyController.GetReferenceVelocity()"]
     click P "../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L427" "打开源码"
     R["EnemyController.UpdatePropulsionInput()"]
-    click R "../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L471" "打开源码"
+    click R "../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L472" "打开源码"
     S["NavigationLocalPath.TryFollow()"]
     click S "../Assets/Scripts/Features/Navigation/Planning/NavigationLocalPath.cs#L141" "打开源码"
     T["NavigationLocalPath.Capture()"]
@@ -5945,7 +5955,7 @@ flowchart TD
     W["NavigationObstacleClimb.ForwardRatio()"]
     click W "../Assets/Scripts/Features/Navigation/Planning/NavigationObstacleClimb.cs#L170" "打开源码"
     X["EnemyController.ConstrainDescent()"]
-    click X "../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L684" "打开源码"
+    click X "../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L686" "打开源码"
     Y["NavigationObstacleClimb.CanLowerTo()"]
     click Y "../Assets/Scripts/Features/Navigation/Planning/NavigationObstacleClimb.cs#L228" "打开源码"
     AA["NavigationLocalPath.Push()"]
@@ -5955,9 +5965,9 @@ flowchart TD
     AC["NavigationLocalPath.Simplify()"]
     click AC "../Assets/Scripts/Features/Navigation/Planning/NavigationLocalPath.cs#L395" "打开源码"
     AD["VesselNavigation.TryClimbObstacle()"]
-    click AD "../Assets/Scripts/Features/Navigation/Vessels/VesselNavigation.cs#L188" "打开源码"
+    click AD "../Assets/Scripts/Features/Navigation/Vessels/VesselNavigation.cs#L196" "打开源码"
     AE["VesselNavigation.Evaluate()"]
-    click AE "../Assets/Scripts/Features/Navigation/Vessels/VesselNavigation.cs#L74" "打开源码"
+    click AE "../Assets/Scripts/Features/Navigation/Vessels/VesselNavigation.cs#L82" "打开源码"
     AF["VesselNavigation.ConstrainVelocity()"]
     click AF "../Assets/Scripts/Features/Navigation/Vessels/VesselNavigation.cs#L61" "打开源码"
     A -->|生成或经Attacker.RefreshTarget重新绑定| B
@@ -6002,13 +6012,13 @@ flowchart TD
 
 - [SiegeWaveDirector.Tick](../Assets/Scripts/Features/Siege/Battle/SiegeWaveDirector.cs#L62)
 <!-- source: Assets/Scripts/Features/Siege/Battle/SiegeWaveDirector.cs|Tick -->
-- [EnemyController.SetPriorityTarget](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L535)
+- [EnemyController.SetPriorityTarget](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L536)
 <!-- source: Assets/Scripts/Features/Combat/Enemies/EnemyController.cs|SetPriorityTarget -->
 - [EnemyController.FixedUpdate](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L260)
 <!-- source: Assets/Scripts/Features/Combat/Enemies/EnemyController.cs|FixedUpdate -->
-- [EnemyController.FindNearestOpponent](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L543)
+- [EnemyController.FindNearestOpponent](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L544)
 <!-- source: Assets/Scripts/Features/Combat/Enemies/EnemyController.cs|FindNearestOpponent -->
-- [EnemyController.IsValidOpponent](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L595)
+- [EnemyController.IsValidOpponent](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L596)
 <!-- source: Assets/Scripts/Features/Combat/Enemies/EnemyController.cs|IsValidOpponent -->
 - [EnemyController.CalculateDesiredMovement](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L340)
 <!-- source: Assets/Scripts/Features/Combat/Enemies/EnemyController.cs|CalculateDesiredMovement -->
@@ -6016,13 +6026,13 @@ flowchart TD
 <!-- source: Assets/Scripts/Features/Simulation/Units/ControlUnit.cs|SetPropulsionInput -->
 - [EnemyController.GetApproachDirection](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L377)
 <!-- source: Assets/Scripts/Features/Combat/Enemies/EnemyController.cs|GetApproachDirection -->
-- [EnemyController.StabilizeDirection](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L486)
+- [EnemyController.StabilizeDirection](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L487)
 <!-- source: Assets/Scripts/Features/Combat/Enemies/EnemyController.cs|StabilizeDirection -->
-- [EnemyController.ApplyObstacleAvoidance](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L737)
+- [EnemyController.ApplyObstacleAvoidance](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L739)
 <!-- source: Assets/Scripts/Features/Combat/Enemies/EnemyController.cs|ApplyObstacleAvoidance -->
 - [NavigationObstacleClimb.TryGetHeight](../Assets/Scripts/Features/Navigation/Planning/NavigationObstacleClimb.cs#L31)
 <!-- source: Assets/Scripts/Features/Navigation/Planning/NavigationObstacleClimb.cs|TryGetHeight -->
-- [EnemyController.ConfigureHoverThrusters](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L637)
+- [EnemyController.ConfigureHoverThrusters](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L639)
 <!-- source: Assets/Scripts/Features/Combat/Enemies/EnemyController.cs|ConfigureHoverThrusters -->
 - [NavigationObstacleClimb.Blocked](../Assets/Scripts/Features/Navigation/Planning/NavigationObstacleClimb.cs#L276)
 <!-- source: Assets/Scripts/Features/Navigation/Planning/NavigationObstacleClimb.cs|Blocked -->
@@ -6034,7 +6044,7 @@ flowchart TD
 <!-- source: Assets/Scripts/Features/Navigation/Local/NavigationAvoidance.cs|Evaluate -->
 - [EnemyController.GetReferenceVelocity](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L427)
 <!-- source: Assets/Scripts/Features/Combat/Enemies/EnemyController.cs|GetReferenceVelocity -->
-- [EnemyController.UpdatePropulsionInput](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L471)
+- [EnemyController.UpdatePropulsionInput](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L472)
 <!-- source: Assets/Scripts/Features/Combat/Enemies/EnemyController.cs|UpdatePropulsionInput -->
 - [NavigationLocalPath.TryFollow](../Assets/Scripts/Features/Navigation/Planning/NavigationLocalPath.cs#L141)
 <!-- source: Assets/Scripts/Features/Navigation/Planning/NavigationLocalPath.cs|TryFollow -->
@@ -6046,7 +6056,7 @@ flowchart TD
 <!-- source: Assets/Scripts/Features/Navigation/Planning/NavigationLocalPath.cs|ClearSegment -->
 - [NavigationObstacleClimb.ForwardRatio](../Assets/Scripts/Features/Navigation/Planning/NavigationObstacleClimb.cs#L170)
 <!-- source: Assets/Scripts/Features/Navigation/Planning/NavigationObstacleClimb.cs|ForwardRatio -->
-- [EnemyController.ConstrainDescent](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L684)
+- [EnemyController.ConstrainDescent](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L686)
 <!-- source: Assets/Scripts/Features/Combat/Enemies/EnemyController.cs|ConstrainDescent -->
 - [NavigationObstacleClimb.CanLowerTo](../Assets/Scripts/Features/Navigation/Planning/NavigationObstacleClimb.cs#L228)
 <!-- source: Assets/Scripts/Features/Navigation/Planning/NavigationObstacleClimb.cs|CanLowerTo -->
@@ -6056,9 +6066,9 @@ flowchart TD
 <!-- source: Assets/Scripts/Features/Navigation/Planning/NavigationLocalPath.cs|Pop -->
 - [NavigationLocalPath.Simplify](../Assets/Scripts/Features/Navigation/Planning/NavigationLocalPath.cs#L395)
 <!-- source: Assets/Scripts/Features/Navigation/Planning/NavigationLocalPath.cs|Simplify -->
-- [VesselNavigation.TryClimbObstacle](../Assets/Scripts/Features/Navigation/Vessels/VesselNavigation.cs#L188)
+- [VesselNavigation.TryClimbObstacle](../Assets/Scripts/Features/Navigation/Vessels/VesselNavigation.cs#L196)
 <!-- source: Assets/Scripts/Features/Navigation/Vessels/VesselNavigation.cs|TryClimbObstacle -->
-- [VesselNavigation.Evaluate](../Assets/Scripts/Features/Navigation/Vessels/VesselNavigation.cs#L74)
+- [VesselNavigation.Evaluate](../Assets/Scripts/Features/Navigation/Vessels/VesselNavigation.cs#L82)
 <!-- source: Assets/Scripts/Features/Navigation/Vessels/VesselNavigation.cs|Evaluate -->
 - [VesselNavigation.ConstrainVelocity](../Assets/Scripts/Features/Navigation/Vessels/VesselNavigation.cs#L61)
 <!-- source: Assets/Scripts/Features/Navigation/Vessels/VesselNavigation.cs|ConstrainVelocity -->
@@ -6086,19 +6096,19 @@ flowchart TD
     H["NavigationPrediction.Score()"]
     click H "../Assets/Scripts/Features/Navigation/Prediction/NavigationPrediction.cs#L622" "打开源码"
     I["EnemyController.StabilizeDirection()"]
-    click I "../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L486" "打开源码"
+    click I "../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L487" "打开源码"
     J["EnemyController.GetReferenceVelocity()"]
     click J "../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L427" "打开源码"
     K["EnemyController.UpdatePropulsionInput()"]
-    click K "../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L471" "打开源码"
+    click K "../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L472" "打开源码"
     L["EnemyController.CaptureNavigation()"]
     click L "../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L151" "打开源码"
     M["NavigationPrediction.Clear()"]
     click M "../Assets/Scripts/Features/Navigation/Prediction/NavigationPrediction.cs#L109" "打开源码"
     N["EnemyController.OnDisable()"]
-    click N "../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L610" "打开源码"
+    click N "../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L611" "打开源码"
     O["EnemyController.ApplyObstacleAvoidance()"]
-    click O "../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L737" "打开源码"
+    click O "../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L739" "打开源码"
     P["NavigationPrediction.Observe()"]
     click P "../Assets/Scripts/Features/Navigation/Prediction/NavigationPrediction.cs#L138" "打开源码"
     Q["NavigationLocalPath.TryFollow()"]
@@ -6106,9 +6116,9 @@ flowchart TD
     R["NavigationPrediction.CopyPlanningBounds()"]
     click R "../Assets/Scripts/Features/Navigation/Prediction/NavigationPrediction.cs#L171" "打开源码"
     S["VesselNavigation.TryClimbObstacle()"]
-    click S "../Assets/Scripts/Features/Navigation/Vessels/VesselNavigation.cs#L188" "打开源码"
+    click S "../Assets/Scripts/Features/Navigation/Vessels/VesselNavigation.cs#L196" "打开源码"
     T["VesselNavigation.Evaluate()"]
-    click T "../Assets/Scripts/Features/Navigation/Vessels/VesselNavigation.cs#L74" "打开源码"
+    click T "../Assets/Scripts/Features/Navigation/Vessels/VesselNavigation.cs#L82" "打开源码"
     A --> O
     O --> T
     T -->|先采集周向远场| P
@@ -6147,19 +6157,19 @@ flowchart TD
 <!-- source: Assets/Scripts/Features/Navigation/Prediction/NavigationPrediction.cs|Consider -->
 - [NavigationPrediction.Score](../Assets/Scripts/Features/Navigation/Prediction/NavigationPrediction.cs#L622)
 <!-- source: Assets/Scripts/Features/Navigation/Prediction/NavigationPrediction.cs|Score -->
-- [EnemyController.StabilizeDirection](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L486)
+- [EnemyController.StabilizeDirection](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L487)
 <!-- source: Assets/Scripts/Features/Combat/Enemies/EnemyController.cs|StabilizeDirection -->
 - [EnemyController.GetReferenceVelocity](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L427)
 <!-- source: Assets/Scripts/Features/Combat/Enemies/EnemyController.cs|GetReferenceVelocity -->
-- [EnemyController.UpdatePropulsionInput](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L471)
+- [EnemyController.UpdatePropulsionInput](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L472)
 <!-- source: Assets/Scripts/Features/Combat/Enemies/EnemyController.cs|UpdatePropulsionInput -->
 - [EnemyController.CaptureNavigation](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L151)
 <!-- source: Assets/Scripts/Features/Combat/Enemies/EnemyController.cs|CaptureNavigation -->
 - [NavigationPrediction.Clear](../Assets/Scripts/Features/Navigation/Prediction/NavigationPrediction.cs#L109)
 <!-- source: Assets/Scripts/Features/Navigation/Prediction/NavigationPrediction.cs|Clear -->
-- [EnemyController.OnDisable](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L610)
+- [EnemyController.OnDisable](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L611)
 <!-- source: Assets/Scripts/Features/Combat/Enemies/EnemyController.cs|OnDisable -->
-- [EnemyController.ApplyObstacleAvoidance](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L737)
+- [EnemyController.ApplyObstacleAvoidance](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L739)
 <!-- source: Assets/Scripts/Features/Combat/Enemies/EnemyController.cs|ApplyObstacleAvoidance -->
 - [NavigationPrediction.Observe](../Assets/Scripts/Features/Navigation/Prediction/NavigationPrediction.cs#L138)
 <!-- source: Assets/Scripts/Features/Navigation/Prediction/NavigationPrediction.cs|Observe -->
@@ -6167,9 +6177,9 @@ flowchart TD
 <!-- source: Assets/Scripts/Features/Navigation/Planning/NavigationLocalPath.cs|TryFollow -->
 - [NavigationPrediction.CopyPlanningBounds](../Assets/Scripts/Features/Navigation/Prediction/NavigationPrediction.cs#L171)
 <!-- source: Assets/Scripts/Features/Navigation/Prediction/NavigationPrediction.cs|CopyPlanningBounds -->
-- [VesselNavigation.TryClimbObstacle](../Assets/Scripts/Features/Navigation/Vessels/VesselNavigation.cs#L188)
+- [VesselNavigation.TryClimbObstacle](../Assets/Scripts/Features/Navigation/Vessels/VesselNavigation.cs#L196)
 <!-- source: Assets/Scripts/Features/Navigation/Vessels/VesselNavigation.cs|TryClimbObstacle -->
-- [VesselNavigation.Evaluate](../Assets/Scripts/Features/Navigation/Vessels/VesselNavigation.cs#L74)
+- [VesselNavigation.Evaluate](../Assets/Scripts/Features/Navigation/Vessels/VesselNavigation.cs#L82)
 <!-- source: Assets/Scripts/Features/Navigation/Vessels/VesselNavigation.cs|Evaluate -->
 
 ## 自主航迹稳定与悬浮飞控复用
@@ -6179,7 +6189,7 @@ flowchart TD
 ```mermaid
 flowchart TD
     A["EnemyController.StabilizeDirection()"]
-    click A "../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L486" "打开源码"
+    click A "../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L487" "打开源码"
     B["FlightControlMath.ResponseBlend()"]
     click B "../Assets/Scripts/Features/Flight/FlightControlMath.cs#L7" "打开源码"
     C["EnemyController.GetReferenceVelocity()"]
@@ -6201,7 +6211,7 @@ flowchart TD
     L["ControlUnit.SetPropulsionInput()"]
     click L "../Assets/Scripts/Features/Simulation/Units/ControlUnit.cs#L586" "打开源码"
     M["EnemyController.UpdatePropulsionInput()"]
-    click M "../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L471" "打开源码"
+    click M "../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L472" "打开源码"
     N["UniversalThruster.ApplyDirectionalThrust()"]
     click N "../Assets/Scripts/Features/Flight/Thrusters/UniversalThruster.cs#L27" "打开源码"
     O["MainThruster.CalculateInputThrust()"]
@@ -6220,7 +6230,7 @@ flowchart TD
     L -.->|各喷口读取同一份舰船命令| J
 ```
 
-- [EnemyController.StabilizeDirection](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L486)
+- [EnemyController.StabilizeDirection](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L487)
 <!-- source: Assets/Scripts/Features/Combat/Enemies/EnemyController.cs|StabilizeDirection -->
 - [FlightControlMath.ResponseBlend](../Assets/Scripts/Features/Flight/FlightControlMath.cs#L7)
 <!-- source: Assets/Scripts/Features/Flight/FlightControlMath.cs|ResponseBlend -->
@@ -6242,7 +6252,7 @@ flowchart TD
 <!-- source: Assets/Scripts/Features/Combat/Enemies/EnemyController.cs|FixedUpdate -->
 - [ControlUnit.SetPropulsionInput](../Assets/Scripts/Features/Simulation/Units/ControlUnit.cs#L586)
 <!-- source: Assets/Scripts/Features/Simulation/Units/ControlUnit.cs|SetPropulsionInput -->
-- [EnemyController.UpdatePropulsionInput](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L471)
+- [EnemyController.UpdatePropulsionInput](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L472)
 <!-- source: Assets/Scripts/Features/Combat/Enemies/EnemyController.cs|UpdatePropulsionInput -->
 - [UniversalThruster.ApplyDirectionalThrust](../Assets/Scripts/Features/Flight/Thrusters/UniversalThruster.cs#L27)
 <!-- source: Assets/Scripts/Features/Flight/Thrusters/UniversalThruster.cs|ApplyDirectionalThrust -->
@@ -6739,15 +6749,15 @@ flowchart TD
     A["EnemyController.FixedUpdate()"]
     click A "../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L260" "打开源码"
     B["EnemyController.ApplyObstacleAvoidance()"]
-    click B "../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L737" "打开源码"
+    click B "../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L739" "打开源码"
     C["NavigationAvoidance.Evaluate()"]
     click C "../Assets/Scripts/Features/Navigation/Local/NavigationAvoidance.cs#L73" "打开源码"
     D["EnemyController.OnDrawGizmos()"]
-    click D "../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L803" "打开源码"
+    click D "../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L805" "打开源码"
     E["EnemyController.DrawDebug()"]
-    click E "../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L808" "打开源码"
+    click E "../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L810" "打开源码"
     G["EnemyController.OnDisable()"]
-    click G "../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L610" "打开源码"
+    click G "../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L611" "打开源码"
     A -->|经移动计算或警戒返航| B
     B -->|经VesselNavigation近场回退| C
     D --> E
@@ -6757,15 +6767,15 @@ flowchart TD
 
 - [EnemyController.FixedUpdate](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L260)
 <!-- source: Assets/Scripts/Features/Combat/Enemies/EnemyController.cs|FixedUpdate -->
-- [EnemyController.ApplyObstacleAvoidance](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L737)
+- [EnemyController.ApplyObstacleAvoidance](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L739)
 <!-- source: Assets/Scripts/Features/Combat/Enemies/EnemyController.cs|ApplyObstacleAvoidance -->
 - [NavigationAvoidance.Evaluate](../Assets/Scripts/Features/Navigation/Local/NavigationAvoidance.cs#L73)
 <!-- source: Assets/Scripts/Features/Navigation/Local/NavigationAvoidance.cs|Evaluate -->
-- [EnemyController.OnDrawGizmos](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L803)
+- [EnemyController.OnDrawGizmos](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L805)
 <!-- source: Assets/Scripts/Features/Combat/Enemies/EnemyController.cs|OnDrawGizmos -->
-- [EnemyController.DrawDebug](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L808)
+- [EnemyController.DrawDebug](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L810)
 <!-- source: Assets/Scripts/Features/Combat/Enemies/EnemyController.cs|DrawDebug -->
-- [EnemyController.OnDisable](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L610)
+- [EnemyController.OnDisable](../Assets/Scripts/Features/Combat/Enemies/EnemyController.cs#L611)
 <!-- source: Assets/Scripts/Features/Combat/Enemies/EnemyController.cs|OnDisable -->
 
 ## 显式组件与运行对象模板

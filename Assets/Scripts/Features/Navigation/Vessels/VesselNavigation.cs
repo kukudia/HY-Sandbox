@@ -58,17 +58,25 @@ internal sealed class VesselNavigation
         _configured = true;
     }
 
-    internal Vector3 ConstrainVelocity(ControlUnit unit, Vector3 desired, Vector3 velocity, float brakingAcceleration)
+    internal Vector3 ConstrainVelocity(
+        ControlUnit unit,
+        Vector3 desired,
+        Vector3 velocity,
+        float brakingAcceleration,
+        out Vector3 requested)
     {
+        requested = desired;
         if (!_configured)
         {
+            FleetReciprocalAvoidance.Remove(unit);
             return desired;
         }
 
         Bounds bounds = Climb.GetHullBounds(unit);
         bounds.Expand(new Vector3(0.5f, 0f, 0.5f));
+        requested = FleetReciprocalAvoidance.Evaluate(unit, bounds, velocity, desired);
         Local.UpdateHull(bounds);
-        return Local.ConstrainVelocity(desired, Time.fixedDeltaTime, velocity, brakingAcceleration);
+        return Local.ConstrainVelocity(requested, Time.fixedDeltaTime, Vector3.ProjectOnPlane(velocity, Vector3.up), brakingAcceleration);
     }
 
     internal Vector3 Evaluate(

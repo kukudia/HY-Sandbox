@@ -87,6 +87,7 @@
     <Compile Include="Assets\Scripts\Features\World\WorldGenerationSettings.cs" />
     <Compile Include="Assets\Scripts\Features\Presentation\Interface\MainUIButtons.cs" />
     <Compile Include="Assets\Scripts\Features\Presentation\Interface\UIInteractionFeedback.cs" />
+    <Compile Include="Assets\ThirdParty\RVO2\src\Vector2.cs" />
     <Compile Include="Assets\Scripts\Features\Navigation\Diagnostics\Lab\EnemyLabPanel.cs" />
     <Compile Include="Assets\Scripts\Features\Siege\Gameplay\SiegeIsland.cs" />
     <Compile Include="Assets\Scripts\Features\Presentation\Effects\VfxEffect.cs" />
@@ -103,6 +104,7 @@
     <Compile Include="Assets\Scripts\Features\Presentation\Blocks\HoverControllerStatusLight.cs" />
     <Compile Include="Assets\Scripts\Features\Building\BuildManager.cs" />
     <Compile Include="Assets\Scripts\Features\Building\Actions\IBlockAction.cs" />
+    <Compile Include="Assets\ThirdParty\RVO2\src\RVOMath.cs" />
     <Compile Include="Assets\Scripts\Features\Presentation\Effects\BeamFade.cs" />
     <Compile Include="Assets\Scripts\Features\Building\Actions\GroupAction.cs" />
     <Compile Include="Assets\Scripts\Features\Navigation\Diagnostics\Lab\EnemyLabMovingObstacle.cs" />
@@ -143,6 +145,8 @@
     <Compile Include="Assets\Scripts\Features\Power\PowerNetwork.cs" />
     <Compile Include="Assets\Scripts\Features\Salvage\Drops\WreckSalvage.cs" />
     <Compile Include="Assets\Scripts\Features\Building\BuildingEditor\BuildingOutpostEditor.cs" />
+    <Compile Include="Assets\ThirdParty\RVO2\src\Simulator.cs" />
+    <Compile Include="Assets\ThirdParty\RVO2\HullOrcaSolver.cs" />
     <Compile Include="Assets\Scripts\Features\Salvage\Economy\CoinManager.cs" />
     <Compile Include="Assets\Scripts\Features\Siege\Interface\SiegeBattleFeedback.cs" />
     <Compile Include="Assets\Scripts\Features\Presentation\Effects\MeteorTrailFollower.cs" />
@@ -294,6 +298,7 @@
     <Compile Include="Assets\Scripts\Features\Siege\Gameplay\SiegeIslandSettings.cs" />
     <Compile Include="Assets\Scripts\Features\Presentation\Effects\DetachedPartSmokeTrail.cs" />
     <Compile Include="Assets\Scripts\Features\World\Validation\WorldPlayerSmokeChecks.cs" />
+    <Compile Include="Assets\Scripts\Features\Navigation\Vessels\FleetReciprocalAvoidance.cs" />
     <Compile Include="Assets\Scripts\Features\Siege\Hangars\HangarLimits.cs" />
     <Compile Include="Assets\Scripts\Features\Siege\Fleet\SiegeRefit.cs" />
     <Compile Include="Assets\Scripts\Features\Building\BlueprintLoading\BaseBlueprintMigration.cs" />
@@ -311,6 +316,7 @@
     <Compile Include="Assets\Scripts\Features\Presentation\Effects\MeteorLightToken.cs" />
     <Compile Include="Assets\Scripts\Features\Presentation\Effects\VfxEffectPool.cs" />
     <Compile Include="Assets\Scripts\Features\Navigation\Local\NavigationAvoidance.cs" />
+    <Compile Include="Assets\ThirdParty\RVO2\src\KdTree.cs" />
     <Compile Include="Assets\Scripts\Features\Navigation\NavigationAvoidanceResult.cs" />
     <Compile Include="Assets\Scripts\Features\Siege\Gameplay\Interface\SiegeCombatHud.cs" />
     <Compile Include="Assets\Scripts\Features\Power\Presentation\PowerConnectionVisuals.cs" />
@@ -342,6 +348,7 @@
     <Compile Include="Assets\Scripts\Features\Combat\Interface\CombatHud.cs" />
     <Compile Include="Assets\Scripts\Features\Building\BlueprintLoading\BlueprintLoadSettings.cs" />
     <Compile Include="Assets\Scripts\Features\Building\Actions\ActionManager.cs" />
+    <Compile Include="Assets\ThirdParty\RVO2\src\Obstacle.cs" />
     <Compile Include="Assets\Scripts\Features\Presentation\Interface\MainUIPanels.cs" />
     <Compile Include="Assets\Scripts\Features\World\Terrain\Destruction\VoxelStructureCollapse.cs" />
     <Compile Include="Assets\Scripts\Features\World\Validation\OutpostPursuitPlayerChecks.cs" />
@@ -352,6 +359,7 @@
     <Compile Include="Assets\Scripts\Features\Diagnostics\Physics\AbnormalImpulseBodyProbe.cs" />
     <Compile Include="Assets\Scripts\Features\Presentation\Attract\BattleAttractCamera.cs" />
     <Compile Include="Assets\Scripts\Features\Combat\Skirmish\SkirmishHud.cs" />
+    <Compile Include="Assets\ThirdParty\RVO2\src\Agent.cs" />
     <Compile Include="Assets\Scripts\Features\Simulation\Groups\RuntimeGroupBuilder.cs" />
     <Compile Include="Assets\Scripts\Features\Presentation\Camera\CameraController.cs" />
     <Compile Include="Assets\Scripts\Features\Flight\FlightControlMath.cs" />
@@ -364,6 +372,7 @@
     <Compile Include="Assets\Scripts\Features\Navigation\Prediction\NavigationPrediction.cs" />
     <Compile Include="Assets\Scripts\Features\Building\BlockDataTables\BlockCsvBinding.cs" />
     <Compile Include="Assets\Scripts\Features\Flight\Thrusters\Thruster.cs" />
+    <Compile Include="Assets\ThirdParty\RVO2\src\Line.cs" />
     <Compile Include="Assets\Scripts\Features\Navigation\Diagnostics\Tracking\NavigationTrack.cs" />
     <Compile Include="Assets\Scripts\Features\World\WorldSessionManager.cs" />
     <Compile Include="Assets\Scripts\Features\Building\Interaction\BuildSelection.cs" />

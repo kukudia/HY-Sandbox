@@ -954,11 +954,12 @@ def main():
          "I": "NavigationLocalPath.TryFollow", "J": "NavigationPrediction.Observe",
          "K": "VesselNavigation.TryClimbObstacle", "L": "EnemyController.GetReferenceVelocity",
          "M": "VesselNavigation.ConstrainVelocity", "N": "VesselNavigation.Reset",
-         "O": "NavigationAvoidance.Reset", "P": "NavigationAvoidance.CheckProgress"},
+         "O": "NavigationAvoidance.Reset", "P": "NavigationAvoidance.CheckProgress",
+         "Q": "FleetReciprocalAvoidance.Evaluate", "R": "FleetReciprocalAvoidance.Solve"},
         ["A -->|目标变化或采样到期| B", "B --> E", "B --> D", "B --> P", "B -->|受阻或脱困重选| C",
          "C -->|经ConsiderDirection及GetClearDistance| D", "F --> G", "G --> E", "G -->|经LimitApproachSpeed| D",
          "H -->|近场回退| B", "H -->|共享远场快照| J", "H -->|路线跟随| I", "H --> K",
-         "L --> M", "M --> G", "N --> O"],
+         "L --> M", "M -->|先取试验性水平速度| Q", "Q -->|上一物理步快照，10 Hz| R", "M -->|最终速度仍做走廊保护| G", "N --> O"],
     )
     graph(
         "维修、回收和移动 Home 返航",

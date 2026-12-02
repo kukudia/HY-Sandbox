@@ -36,6 +36,7 @@ internal sealed class FleetScaleTimings
             "HY.Navigation.HullBounds",
             "HY.Navigation.OverlapEscape",
             "HY.Navigation.ObstacleCast",
+            "HY.Navigation.FleetOrca",
             "HY.Flight.AvailableAcceleration",
             "HY.Enemy.TargetSearch",
             "HY.Enemy.Avoidance",
