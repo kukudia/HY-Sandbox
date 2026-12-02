@@ -1,6 +1,7 @@
 // 职责：执行单位所属 PhysicsScene 的球形/整舰查询、碰撞体过滤与重叠分离。
 // 入口：Configure()/BeginQuery()、Cast()/TryGetOverlapEscape()；缓存仅属于本单位。
 // 饱和查询保守阻止通行；动态舰体缓存定期刷新，忽略条件每次公开决策/物理步失效。
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -12,6 +13,8 @@ internal sealed class NavigationObstacleQuery
     private RaycastHit[] _hits = new RaycastHit[32];
     private Collider[] _overlaps = new Collider[32];
     private Collider[] _bodyColliders;
+    private readonly List<(Collider Shape, Bounds Bounds)> _overlapHull = new();
+    internal static readonly bool UseOverlapBroadPhase = Array.IndexOf(Environment.GetCommandLineArgs(), "-legacy-navigation-overlap") < 0;
     private readonly Dictionary<Collider, bool> _ignoredColliders = new Dictionary<Collider, bool>();
     private NavigationAvoidanceSettings _settings;
     private Transform _target;
@@ -188,6 +191,9 @@ internal sealed class NavigationObstacleQuery
         while (true);
         Saturated |= count == _overlaps.Length;
         float deepest = 0f;
+        bool useBroadPhase = _settings.UseHull && UseOverlapBroadPhase;
+        _overlapHull.Clear();
+        bool sampledHull = false;
         for (int i = 0; i < count; i++)
         {
             Collider obstacle = _overlaps[i];
@@ -196,14 +202,34 @@ internal sealed class NavigationObstacleQuery
                 continue;
             }
 
-            Vector3 offset = _transform.position - ImpactPhysics.ClosestPoint(obstacle, _transform.position);
+            if (useBroadPhase && !sampledHull)
+            {
+                foreach (Collider shape in _bodyColliders)
+                {
+                    if (IsActiveBodyShape(shape))
+                    {
+                        _overlapHull.Add((shape, shape.bounds));
+                    }
+                }
+
+                sampledHull = true;
+            }
+
+            Vector3 offset = _settings.UseHull ? Vector3.zero : _transform.position - ImpactPhysics.ClosestPoint(obstacle, _transform.position);
             float distance = offset.magnitude;
             Vector3 direction = distance > 0.001f ? offset / distance : Vector3.zero;
             float depth = !_settings.UseHull && distance > 0.001f ? radius - distance : 0f;
-            for (int j = 0; j < _bodyColliders.Length; j++)
+            Bounds obstacleBounds = useBroadPhase ? obstacle.bounds : default;
+            // Conservative world-space coarse reject; PhysX still computes every possible separation.
+            obstacleBounds.Expand(0.02f);
+            Transform obstaclePose = obstacle.transform;
+            Vector3 obstaclePosition = obstaclePose.position;
+            Quaternion obstacleRotation = obstaclePose.rotation;
+            int hullCount = useBroadPhase ? _overlapHull.Count : _bodyColliders.Length;
+            for (int j = 0; j < hullCount; j++)
             {
-                Collider body = _bodyColliders[j];
-                if (body == null || !body.enabled || body.isTrigger || !body.gameObject.activeInHierarchy || !body.transform.IsChildOf(_transform))
+                Collider body = useBroadPhase ? _overlapHull[j].Shape : _bodyColliders[j];
+                if (useBroadPhase ? !_overlapHull[j].Bounds.Intersects(obstacleBounds) : !IsActiveBodyShape(body))
                 {
                     continue;
                 }
@@ -213,8 +239,8 @@ internal sealed class NavigationObstacleQuery
                     body.transform.position,
                     body.transform.rotation,
                     obstacle,
-                    obstacle.transform.position,
-                    obstacle.transform.rotation,
+                    obstaclePosition,
+                    obstacleRotation,
                     out Vector3 separation,
                     out float penetration) && penetration > depth)
                 {
@@ -239,6 +265,11 @@ internal sealed class NavigationObstacleQuery
 
         _overlapEscape = escape;
         return deepest > 0.01f;
+    }
+
+    private bool IsActiveBodyShape(Collider body)
+    {
+        return body != null && body.enabled && !body.isTrigger && body.gameObject.activeInHierarchy && body.transform.IsChildOf(_transform);
     }
 
     private Bounds CurrentBounds()

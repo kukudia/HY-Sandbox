@@ -3,7 +3,10 @@
 param(
     [Parameter(Mandatory)][string]$Player,
     [ValidateRange(1, 20)][int]$Runs = 3,
-    [ValidateRange(30, 900)][int]$Seconds = 45
+    [ValidateRange(30, 900)][int]$Seconds = 45,
+    [switch]$Meridian,
+    [switch]$LegacyOverlap,
+    [switch]$Markers
 )
 
 $ErrorActionPreference = 'Stop'
@@ -24,6 +27,9 @@ $rows = @(for ($run = 1; $run -le $Runs; $run++) {
         '-screen-height', '720', '-screen-quality', 'PC', '-siege-gameplay-example', '0',
         '-siege-gameplay-soak', '-siege-gameplay-benchmark', '-siege-gameplay-seconds', $Seconds,
         '-siege-gameplay-report', ('"' + $json + '"'), '-logFile', ('"' + $log + '"'))
+    if ($Meridian) { $arguments += '-siege-meridian' }
+    if ($LegacyOverlap) { $arguments += '-legacy-navigation-overlap' }
+    if ($Markers) { $arguments += '-siege-gameplay-markers' }
     $process = Start-Process -FilePath $playerFile.FullName -ArgumentList $arguments -PassThru
     try {
         if (-not $process.WaitForExit(($Seconds + 330) * 1000)) {
@@ -38,11 +44,20 @@ $rows = @(for ($run = 1; $run -le $Runs; $run++) {
     }
 
     $report = Get-Content -LiteralPath $json -Raw -Encoding UTF8 | ConvertFrom-Json
-    if ($report.benchmarkVersion -ne 1 -or $report.status -ne 'passed' -or $report.phase -ne 'complete' -or
+    $version = if ($Meridian) { 2 } else { 1 }
+    if ($report.benchmarkVersion -ne $version -or $report.status -ne 'passed' -or $report.phase -ne 'complete' -or
         $report.outcome -ne 'natural-duration-reached' -or $report.frames -le 0 -or
         $report.width -ne 1280 -or $report.height -ne 720 -or $report.graphics -ne 'Direct3D11' -or
         -not $report.windowed -or $report.quality -ne 'PC') {
         throw "Run $run did not complete the requested scenario and display settings. See $json"
+    }
+    if ($Meridian -and ($report.scenario -ne 'Meridian Airworks' -or $report.defenders -lt 1 -or
+        $report.overlapBroadPhase -eq [bool]$LegacyOverlap)) {
+        throw "Run $run used the wrong Meridian fixture or overlap mode. See $json"
+    }
+    $overlap = @($report.timings | Where-Object name -eq 'HY.Navigation.OverlapEscape')
+    if ($Markers -and (!$report.combatFixedSteps -or !$overlap[0].available -or !$overlap[0].calls)) {
+        throw "Run $run did not collect requested development markers. See $json"
     }
     $combat = @($report.samples | Where-Object { $_.phase -eq 'Battle' })
     if ($combat.Count -eq 0 -or ($combat | Measure-Object registeredAttackers -Maximum).Maximum -lt 1) {
@@ -50,6 +65,10 @@ $rows = @(for ($run = 1; $run -le $Runs; $run++) {
     }
     [pscustomobject]@{
         run = $run
+        scenario = $report.scenario
+        defenders = $report.defenders
+        overlapBroadPhase = $report.overlapBroadPhase
+        overlapMsPerFixedStep = if ($Markers) { $overlap[0].totalMs / $report.combatFixedSteps }
         gpu = $report.gpu
         randomSeed = $report.randomSeed
         spawnSeed = $report.spawnSeed

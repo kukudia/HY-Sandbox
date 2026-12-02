@@ -175,6 +175,7 @@ HY-Sandbox/
 │   │   │   │   ├── SiegeObserverCameraAuthoring.cs
 │   │   │   │   └── SiegeProgressAuthoring.cs
 │   │   │   ├── Benchmarks/
+│   │   │   │   ├── MeridianSiegeSceneAuthoring.cs
 │   │   │   │   ├── SiegeBuildingBenchmark.cs
 │   │   │   │   ├── SiegePerformanceCapture.cs
 │   │   │   │   ├── SiegeRegroupBaseline.cs
@@ -584,6 +585,7 @@ HY-Sandbox/
 │           │   │   ├── SiegeHud.cs
 │           │   │   └── SiegeObserverCamera.cs
 │           │   ├── Validation/
+│           │   │   ├── MeridianSiegeScenario.cs
 │           │   │   └── SiegeGameplayPlayerChecks.cs
 │           │   └── Workshop/
 │           │       ├── SiegeWorkshop.cs
@@ -2439,6 +2441,14 @@ HY-Sandbox/
 | 类型 | 方法签名 | 可见性 |
 | --- | --- | --- |
 | SiegeProgressAuthoring | [`void ClearRecords()`](../Assets/Editor/Siege/Authoring/SiegeProgressAuthoring.cs#L8) | public static |
+
+## Assets/Editor/Siege/Benchmarks/MeridianSiegeSceneAuthoring.cs
+
+// 职责：烘焙独立的 Meridian 测试入口；保持正式攻城场景与现有手工配置。 // 入口：HY-Sandbox/Siege/Create Meridian Test Scene。
+
+| 类型 | 方法签名 | 可见性 |
+| --- | --- | --- |
+| MeridianSiegeSceneAuthoring | [`void Create()`](../Assets/Editor/Siege/Benchmarks/MeridianSiegeSceneAuthoring.cs#L13) | public static |
 
 ## Assets/Editor/Siege/Benchmarks/SiegeBuildingBenchmark.cs
 
@@ -5281,15 +5291,16 @@ HY-Sandbox/
 
 | 类型 | 方法签名 | 可见性 |
 | --- | --- | --- |
-| NavigationObstacleQuery | [`void Configure(NavigationAvoidanceSettings settings, Transform target)`](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L38) | internal |
-| NavigationObstacleQuery | [`void BeginQuery()`](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L54) | internal |
-| NavigationObstacleQuery | [`void UpdateHull(Bounds bounds)`](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L59) | internal |
-| NavigationObstacleQuery | [`void ClearOverlap()`](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L65) | internal |
-| NavigationObstacleQuery | [`bool Cast(Vector3 direction, float range, out RaycastHit nearest)`](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L72) | internal |
-| NavigationObstacleQuery | [`bool TryGetOverlapEscape(out Vector3 escape)`](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L161) | internal |
-| NavigationObstacleQuery | [`Bounds CurrentBounds()`](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L244) | private |
-| NavigationObstacleQuery | [`bool IsIgnored(Collider collider)`](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L251) | private |
-| NavigationObstacleQuery | [`bool ShouldIgnoreCollider(Collider collider)`](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L267) | private |
+| NavigationObstacleQuery | [`void Configure(NavigationAvoidanceSettings settings, Transform target)`](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L41) | internal |
+| NavigationObstacleQuery | [`void BeginQuery()`](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L57) | internal |
+| NavigationObstacleQuery | [`void UpdateHull(Bounds bounds)`](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L62) | internal |
+| NavigationObstacleQuery | [`void ClearOverlap()`](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L68) | internal |
+| NavigationObstacleQuery | [`bool Cast(Vector3 direction, float range, out RaycastHit nearest)`](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L75) | internal |
+| NavigationObstacleQuery | [`bool TryGetOverlapEscape(out Vector3 escape)`](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L164) | internal |
+| NavigationObstacleQuery | [`bool IsActiveBodyShape(Collider body)`](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L270) | private |
+| NavigationObstacleQuery | [`Bounds CurrentBounds()`](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L275) | private |
+| NavigationObstacleQuery | [`bool IsIgnored(Collider collider)`](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L282) | private |
+| NavigationObstacleQuery | [`bool ShouldIgnoreCollider(Collider collider)`](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L298) | private |
 
 ## Assets/Scripts/Features/Navigation/NavigationAvoidanceResult.cs
 
@@ -6379,29 +6390,30 @@ HY-Sandbox/
 | SiegeGameplayStage | [`void ValidatePose()`](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L189) | private |
 | SiegeGameplayStage | [`bool Deploy()`](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L207) | private |
 | SiegeGameplayStage | [`bool BeginWave()`](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L276) | public |
-| SiegeGameplayStage | [`bool Repair()`](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L297) | public |
-| SiegeGameplayStage | [`void Update()`](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L323) | private |
-| SiegeGameplayStage | [`void SelectDefender(int index)`](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L392) | public |
-| SiegeGameplayStage | [`void SelectAttacker(int index)`](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L400) | public |
-| SiegeGameplayStage | [`bool RefreshBlueprints()`](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L408) | public |
-| SiegeGameplayStage | [`void RefreshDefenders()`](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L419) | private |
-| SiegeGameplayStage | [`bool TryDeployAt(int optionIndex, int dock, out string reason)`](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L430) | public |
-| SiegeGameplayStage | [`bool TryReplaceAt(int optionIndex, int dock, out string reason)`](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L439) | public |
-| SiegeGameplayStage | [`bool TryCancelDeployment(int dock, out string reason)`](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L448) | public |
-| SiegeGameplayStage | [`bool TryTakeControl(int slot)`](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L457) | public |
-| SiegeGameplayStage | [`bool TryTakeControl(string id)`](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L473) | public |
-| SiegeGameplayStage | [`void Observe()`](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L479) | public |
-| SiegeGameplayStage | [`bool TryRepairShip(string id, bool repairBase = false)`](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L493) | public |
-| SiegeGameplayStage | [`void FixedUpdate()`](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L507) | private |
-| SiegeGameplayStage | [`void SetSimulation(bool active)`](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L549) | private |
-| SiegeGameplayStage | [`void LoseBase()`](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L592) | private |
-| SiegeGameplayStage | [`void Retreat()`](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L597) | public |
-| SiegeGameplayStage | [`void Settle(string reason)`](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L602) | private |
-| SiegeGameplayStage | [`void ReturnToMenu()`](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L632) | public |
-| SiegeGameplayStage | [`void ShowCoreMarker(Transform parent, Vector3 localPosition)`](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L652) | private |
-| SiegeGameplayStage | [`void LateUpdate()`](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L661) | private |
-| SiegeGameplayStage | [`void Exit()`](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L669) | public |
-| SiegeGameplayStage | [`void OnDestroy()`](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L712) | private |
+| SiegeGameplayStage | [`void ConfigureScenarioRoster(SiegeShipOption ship)`](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L297) | internal |
+| SiegeGameplayStage | [`bool Repair()`](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L309) | public |
+| SiegeGameplayStage | [`void Update()`](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L335) | private |
+| SiegeGameplayStage | [`void SelectDefender(int index)`](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L404) | public |
+| SiegeGameplayStage | [`void SelectAttacker(int index)`](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L412) | public |
+| SiegeGameplayStage | [`bool RefreshBlueprints()`](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L420) | public |
+| SiegeGameplayStage | [`void RefreshDefenders()`](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L431) | private |
+| SiegeGameplayStage | [`bool TryDeployAt(int optionIndex, int dock, out string reason)`](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L442) | public |
+| SiegeGameplayStage | [`bool TryReplaceAt(int optionIndex, int dock, out string reason)`](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L451) | public |
+| SiegeGameplayStage | [`bool TryCancelDeployment(int dock, out string reason)`](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L460) | public |
+| SiegeGameplayStage | [`bool TryTakeControl(int slot)`](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L469) | public |
+| SiegeGameplayStage | [`bool TryTakeControl(string id)`](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L485) | public |
+| SiegeGameplayStage | [`void Observe()`](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L491) | public |
+| SiegeGameplayStage | [`bool TryRepairShip(string id, bool repairBase = false)`](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L505) | public |
+| SiegeGameplayStage | [`void FixedUpdate()`](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L519) | private |
+| SiegeGameplayStage | [`void SetSimulation(bool active)`](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L561) | private |
+| SiegeGameplayStage | [`void LoseBase()`](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L604) | private |
+| SiegeGameplayStage | [`void Retreat()`](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L609) | public |
+| SiegeGameplayStage | [`void Settle(string reason)`](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L614) | private |
+| SiegeGameplayStage | [`void ReturnToMenu()`](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L644) | public |
+| SiegeGameplayStage | [`void ShowCoreMarker(Transform parent, Vector3 localPosition)`](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L664) | private |
+| SiegeGameplayStage | [`void LateUpdate()`](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L673) | private |
+| SiegeGameplayStage | [`void Exit()`](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L681) | public |
+| SiegeGameplayStage | [`void OnDestroy()`](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L724) | private |
 
 ## Assets/Scripts/Features/Siege/Gameplay/SiegeIsland.cs
 
@@ -6711,24 +6723,35 @@ HY-Sandbox/
 | --- | --- | --- |
 | SiegeSettings | [`SiegeMatch CreateMatch()`](../Assets/Scripts/Features/Siege/SiegeSettings.cs#L116) | public |
 
+## Assets/Scripts/Features/Siege/Validation/MeridianSiegeScenario.cs
+
+// 职责：为 Meridian 实战测试提供可编辑配置，复用正式菜单、攻城和机库。 // 入口：直接 Play 场景，或由 SiegeGameplayPlayerChecks 加载同一份配置。
+
+| 类型 | 方法签名 | 可见性 |
+| --- | --- | --- |
+| MeridianSiegeScenario | [`IEnumerator Start()`](../Assets/Scripts/Features/Siege/Validation/MeridianSiegeScenario.cs#L19) | private |
+| MeridianSiegeScenario | [`void Select(MainMenuController menu)`](../Assets/Scripts/Features/Siege/Validation/MeridianSiegeScenario.cs#L51) | internal |
+| MeridianSiegeScenario | [`int Deploy(SiegeGameplayStage stage)`](../Assets/Scripts/Features/Siege/Validation/MeridianSiegeScenario.cs#L66) | internal |
+
 ## Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs
 
 // 职责：仅显式命令行参数启用新版菜单到Siege的独立Player闭环和自然战斗观察，不写玩家蓝图。 // 入口：Initialize()；smoke施加伤害，soak观察自然战斗，benchmark固定场景并在战斗结束后写盘。
 
 | 类型 | 方法签名 | 可见性 |
 | --- | --- | --- |
-| SiegeGameplayPlayerChecks | [`void Initialize()`](../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L84) | private static |
-| SiegeGameplayPlayerChecks | [`void Update()`](../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L129) | private |
-| SiegeGameplayPlayerChecks | [`void LateUpdate()`](../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L155) | private |
-| SiegeGameplayPlayerChecks | [`IEnumerator Run()`](../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L184) | private |
-| SiegeGameplayPlayerChecks | [`Cockpit[] Enemies()`](../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L407) | private |
-| SiegeGameplayPlayerChecks | [`T Get(object owner, string field)`](../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L412) | private static |
-| SiegeGameplayPlayerChecks | [`void Set(object owner, string field, object value)`](../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L417) | private static |
-| SiegeGameplayPlayerChecks | [`void Capture(string label)`](../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L422) | private |
-| SiegeGameplayPlayerChecks | [`void Check(bool success, string name)`](../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L432) | private |
-| SiegeGameplayPlayerChecks | [`void CaptureError(string message, string stack, LogType type)`](../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L443) | private |
-| SiegeGameplayPlayerChecks | [`void Save()`](../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L454) | private |
-| SiegeGameplayPlayerChecks | [`void Finish()`](../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L465) | private |
+| SiegeGameplayPlayerChecks | [`void Initialize()`](../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L97) | private static |
+| SiegeGameplayPlayerChecks | [`void Update()`](../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L143) | private |
+| SiegeGameplayPlayerChecks | [`void LateUpdate()`](../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L169) | private |
+| SiegeGameplayPlayerChecks | [`void FixedUpdate()`](../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L201) | private |
+| SiegeGameplayPlayerChecks | [`IEnumerator Run()`](../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L209) | private |
+| SiegeGameplayPlayerChecks | [`Cockpit[] Enemies()`](../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L480) | private |
+| SiegeGameplayPlayerChecks | [`T Get(object owner, string field)`](../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L485) | private static |
+| SiegeGameplayPlayerChecks | [`void Set(object owner, string field, object value)`](../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L490) | private static |
+| SiegeGameplayPlayerChecks | [`void Capture(string label)`](../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L495) | private |
+| SiegeGameplayPlayerChecks | [`void Check(bool success, string name)`](../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L505) | private |
+| SiegeGameplayPlayerChecks | [`void CaptureError(string message, string stack, LogType type)`](../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L516) | private |
+| SiegeGameplayPlayerChecks | [`void Save()`](../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L527) | private |
+| SiegeGameplayPlayerChecks | [`void Finish()`](../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L538) | private |
 
 ## Assets/Scripts/Features/Siege/Workshop/SiegeWorkshop.cs
 

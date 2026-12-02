@@ -109,9 +109,11 @@ def main():
          "E": "TurretProjectile.OnTriggerEnter", "F": "SiegeGameplayPlayerChecks.Initialize",
          "G": "SiegeGameplayPlayerChecks.Run", "H": "MainMenuController.LaunchSelected",
          "I": "SiegeGameplayStage.BeginWave", "J": "GameModeController.ReturnToBuild",
-         "K": "SiegeGameplayPlayerChecks.Finish"},
-        ['A --> C', 'B --> C', 'D --> C', 'E --> C', 'F --> G', 'G --> H',
-         'G --> I', 'G --> J', 'G -.->|记录真实结果| K'],
+         "K": "SiegeGameplayPlayerChecks.Finish", "L": "MeridianSiegeScenario.Start",
+         "M": "MeridianSiegeScenario.Select", "N": "MeridianSiegeScenario.Deploy"},
+        ['A --> C', 'B -->|球形路径| C', 'D --> C', 'E --> C', 'F --> G', 'G --> H',
+         'G --> I', 'G --> J', 'G -.->|记录真实结果| K', 'G -->|显式 Meridian 参数| M',
+         'G --> N', 'L --> M', 'L --> H', 'L --> N', 'L --> I'],
     )
     graph(
         "机库可编辑出入口与垂直返航",

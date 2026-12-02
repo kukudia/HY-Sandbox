@@ -161,7 +161,7 @@ flowchart TD
     I["SiegeObserverCamera.Exit()"]
     click I "../Assets/Scripts/Features/Siege/Interface/SiegeObserverCamera.cs#L211" "打开源码"
     J["SiegeGameplayStage.Exit()"]
-    click J "../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L669" "打开源码"
+    click J "../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L681" "打开源码"
     B --> A
     C --> A
     D --> E
@@ -189,7 +189,7 @@ flowchart TD
 <!-- source: Assets/Scripts/Features/Siege/Interface/SiegeObserverCamera.cs|PointerOverInterface -->
 - [SiegeObserverCamera.Exit](../Assets/Scripts/Features/Siege/Interface/SiegeObserverCamera.cs#L211)
 <!-- source: Assets/Scripts/Features/Siege/Interface/SiegeObserverCamera.cs|Exit -->
-- [SiegeGameplayStage.Exit](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L669)
+- [SiegeGameplayStage.Exit](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L681)
 <!-- source: Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs|Exit -->
 
 ## 舰船数量与帧时间对照
@@ -252,9 +252,9 @@ flowchart TD
 ```mermaid
 flowchart TD
     A["NavigationObstacleQuery.Cast()"]
-    click A "../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L72" "打开源码"
+    click A "../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L75" "打开源码"
     B["NavigationObstacleQuery.TryGetOverlapEscape()"]
-    click B "../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L161" "打开源码"
+    click B "../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L164" "打开源码"
     C["ImpactPhysics.ClosestPoint()"]
     click C "../Assets/Scripts/Features/Simulation/Physics/ImpactPhysics.cs#L77" "打开源码"
     D["TurretProjectile.ResolveOverlaps()"]
@@ -262,9 +262,9 @@ flowchart TD
     E["TurretProjectile.OnTriggerEnter()"]
     click E "../Assets/Scripts/Features/Combat/Turrets/Projectiles/TurretProjectile.cs#L193" "打开源码"
     F["SiegeGameplayPlayerChecks.Initialize()"]
-    click F "../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L84" "打开源码"
+    click F "../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L97" "打开源码"
     G["SiegeGameplayPlayerChecks.Run()"]
-    click G "../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L184" "打开源码"
+    click G "../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L209" "打开源码"
     H["MainMenuController.LaunchSelected()"]
     click H "../Assets/Scripts/Features/MainMenu/MainMenuController.cs#L246" "打开源码"
     I["SiegeGameplayStage.BeginWave()"]
@@ -272,9 +272,15 @@ flowchart TD
     J["GameModeController.ReturnToBuild()"]
     click J "../Assets/Scripts/Features/Simulation/Modes/GameModeController.cs#L207" "打开源码"
     K["SiegeGameplayPlayerChecks.Finish()"]
-    click K "../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L465" "打开源码"
+    click K "../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L538" "打开源码"
+    L["MeridianSiegeScenario.Start()"]
+    click L "../Assets/Scripts/Features/Siege/Validation/MeridianSiegeScenario.cs#L19" "打开源码"
+    M["MeridianSiegeScenario.Select()"]
+    click M "../Assets/Scripts/Features/Siege/Validation/MeridianSiegeScenario.cs#L51" "打开源码"
+    N["MeridianSiegeScenario.Deploy()"]
+    click N "../Assets/Scripts/Features/Siege/Validation/MeridianSiegeScenario.cs#L66" "打开源码"
     A --> C
-    B --> C
+    B -->|球形路径| C
     D --> C
     E --> C
     F --> G
@@ -282,11 +288,17 @@ flowchart TD
     G --> I
     G --> J
     G -.->|记录真实结果| K
+    G -->|显式 Meridian 参数| M
+    G --> N
+    L --> M
+    L --> H
+    L --> N
+    L --> I
 ```
 
-- [NavigationObstacleQuery.Cast](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L72)
+- [NavigationObstacleQuery.Cast](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L75)
 <!-- source: Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs|Cast -->
-- [NavigationObstacleQuery.TryGetOverlapEscape](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L161)
+- [NavigationObstacleQuery.TryGetOverlapEscape](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L164)
 <!-- source: Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs|TryGetOverlapEscape -->
 - [ImpactPhysics.ClosestPoint](../Assets/Scripts/Features/Simulation/Physics/ImpactPhysics.cs#L77)
 <!-- source: Assets/Scripts/Features/Simulation/Physics/ImpactPhysics.cs|ClosestPoint -->
@@ -294,9 +306,9 @@ flowchart TD
 <!-- source: Assets/Scripts/Features/Combat/Turrets/Projectiles/TurretProjectile.cs|ResolveOverlaps -->
 - [TurretProjectile.OnTriggerEnter](../Assets/Scripts/Features/Combat/Turrets/Projectiles/TurretProjectile.cs#L193)
 <!-- source: Assets/Scripts/Features/Combat/Turrets/Projectiles/TurretProjectile.cs|OnTriggerEnter -->
-- [SiegeGameplayPlayerChecks.Initialize](../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L84)
+- [SiegeGameplayPlayerChecks.Initialize](../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L97)
 <!-- source: Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs|Initialize -->
-- [SiegeGameplayPlayerChecks.Run](../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L184)
+- [SiegeGameplayPlayerChecks.Run](../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L209)
 <!-- source: Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs|Run -->
 - [MainMenuController.LaunchSelected](../Assets/Scripts/Features/MainMenu/MainMenuController.cs#L246)
 <!-- source: Assets/Scripts/Features/MainMenu/MainMenuController.cs|LaunchSelected -->
@@ -304,8 +316,14 @@ flowchart TD
 <!-- source: Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs|BeginWave -->
 - [GameModeController.ReturnToBuild](../Assets/Scripts/Features/Simulation/Modes/GameModeController.cs#L207)
 <!-- source: Assets/Scripts/Features/Simulation/Modes/GameModeController.cs|ReturnToBuild -->
-- [SiegeGameplayPlayerChecks.Finish](../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L465)
+- [SiegeGameplayPlayerChecks.Finish](../Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs#L538)
 <!-- source: Assets/Scripts/Features/Siege/Validation/SiegeGameplayPlayerChecks.cs|Finish -->
+- [MeridianSiegeScenario.Start](../Assets/Scripts/Features/Siege/Validation/MeridianSiegeScenario.cs#L19)
+<!-- source: Assets/Scripts/Features/Siege/Validation/MeridianSiegeScenario.cs|Start -->
+- [MeridianSiegeScenario.Select](../Assets/Scripts/Features/Siege/Validation/MeridianSiegeScenario.cs#L51)
+<!-- source: Assets/Scripts/Features/Siege/Validation/MeridianSiegeScenario.cs|Select -->
+- [MeridianSiegeScenario.Deploy](../Assets/Scripts/Features/Siege/Validation/MeridianSiegeScenario.cs#L66)
+<!-- source: Assets/Scripts/Features/Siege/Validation/MeridianSiegeScenario.cs|Deploy -->
 
 ## 机库可编辑出入口与垂直返航
 
@@ -381,7 +399,7 @@ flowchart TD
 ```mermaid
 flowchart TD
     A["SiegeGameplayStage.Update()"]
-    click A "../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L323" "打开源码"
+    click A "../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L335" "打开源码"
     B["SiegeSession.Update()"]
     click B "../Assets/Scripts/Features/Siege/SiegeSession.cs#L397" "打开源码"
     C["SiegeCleanupSweep.Begin()"]
@@ -424,7 +442,7 @@ flowchart TD
     L -.->|释放并隐藏| N
 ```
 
-- [SiegeGameplayStage.Update](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L323)
+- [SiegeGameplayStage.Update](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L335)
 <!-- source: Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs|Update -->
 - [SiegeSession.Update](../Assets/Scripts/Features/Siege/SiegeSession.cs#L397)
 <!-- source: Assets/Scripts/Features/Siege/SiegeSession.cs|Update -->
@@ -722,11 +740,11 @@ flowchart TD
     N["SiegeCombatHud.PollShipControl()"]
     click N "../Assets/Scripts/Features/Siege/Gameplay/Interface/SiegeCombatHud.cs#L230" "打开源码"
     O["SiegeGameplayStage.TryTakeControl()"]
-    click O "../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L457" "打开源码"
+    click O "../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L469" "打开源码"
     P["SiegeFleet.TakeControl()"]
     click P "../Assets/Scripts/Features/Siege/Fleet/SiegeFleet.cs#L346" "打开源码"
     Q["SiegeGameplayStage.Observe()"]
-    click Q "../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L479" "打开源码"
+    click Q "../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L491" "打开源码"
     R["SiegeFleet.ReleaseControl()"]
     click R "../Assets/Scripts/Features/Siege/Fleet/SiegeFleet.cs#L426" "打开源码"
     S["DebugManager.SetFactionFilter()"]
@@ -787,11 +805,11 @@ flowchart TD
 <!-- source: Assets/Scripts/Features/Simulation/Modes/GameModeController.cs|LaunchSiege -->
 - [SiegeCombatHud.PollShipControl](../Assets/Scripts/Features/Siege/Gameplay/Interface/SiegeCombatHud.cs#L230)
 <!-- source: Assets/Scripts/Features/Siege/Gameplay/Interface/SiegeCombatHud.cs|PollShipControl -->
-- [SiegeGameplayStage.TryTakeControl](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L457)
+- [SiegeGameplayStage.TryTakeControl](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L469)
 <!-- source: Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs|TryTakeControl -->
 - [SiegeFleet.TakeControl](../Assets/Scripts/Features/Siege/Fleet/SiegeFleet.cs#L346)
 <!-- source: Assets/Scripts/Features/Siege/Fleet/SiegeFleet.cs|TakeControl -->
-- [SiegeGameplayStage.Observe](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L479)
+- [SiegeGameplayStage.Observe](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L491)
 <!-- source: Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs|Observe -->
 - [SiegeFleet.ReleaseControl](../Assets/Scripts/Features/Siege/Fleet/SiegeFleet.cs#L426)
 <!-- source: Assets/Scripts/Features/Siege/Fleet/SiegeFleet.cs|ReleaseControl -->
@@ -1020,11 +1038,11 @@ flowchart TD
     L["BlueprintStructureRefit.Apply()"]
     click L "../Assets/Scripts/Features/Building/Structures/Topology/BlueprintStructureRefit.cs#L9" "打开源码"
     M["SiegeGameplayStage.Settle()"]
-    click M "../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L602" "打开源码"
+    click M "../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L614" "打开源码"
     N["GameModeController.ReturnRoutine()"]
     click N "../Assets/Scripts/Features/Simulation/Modes/GameModeController.cs#L360" "打开源码"
     O["SiegeGameplayStage.Exit()"]
-    click O "../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L669" "打开源码"
+    click O "../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L681" "打开源码"
     P["PlayDraft.Restore()"]
     click P "../Assets/Scripts/Features/Simulation/Modes/PlayDraft.cs#L55" "打开源码"
     A -.->|保存后选择模式| B
@@ -1069,11 +1087,11 @@ flowchart TD
 <!-- source: Assets/Scripts/Features/Siege/Battle/SiegeBase.cs|Repair -->
 - [BlueprintStructureRefit.Apply](../Assets/Scripts/Features/Building/Structures/Topology/BlueprintStructureRefit.cs#L9)
 <!-- source: Assets/Scripts/Features/Building/Structures/Topology/BlueprintStructureRefit.cs|Apply -->
-- [SiegeGameplayStage.Settle](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L602)
+- [SiegeGameplayStage.Settle](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L614)
 <!-- source: Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs|Settle -->
 - [GameModeController.ReturnRoutine](../Assets/Scripts/Features/Simulation/Modes/GameModeController.cs#L360)
 <!-- source: Assets/Scripts/Features/Simulation/Modes/GameModeController.cs|ReturnRoutine -->
-- [SiegeGameplayStage.Exit](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L669)
+- [SiegeGameplayStage.Exit](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L681)
 <!-- source: Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs|Exit -->
 - [PlayDraft.Restore](../Assets/Scripts/Features/Simulation/Modes/PlayDraft.cs#L55)
 <!-- source: Assets/Scripts/Features/Simulation/Modes/PlayDraft.cs|Restore -->
@@ -1213,7 +1231,7 @@ flowchart TD
     U["SiegeSession.FixedUpdate()"]
     click U "../Assets/Scripts/Features/Siege/SiegeSession.cs#L451" "打开源码"
     V["SiegeGameplayStage.FixedUpdate()"]
-    click V "../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L507" "打开源码"
+    click V "../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L519" "打开源码"
     W["SiegeReturnFlight.PublishPropulsion()"]
     click W "../Assets/Scripts/Features/Siege/Fleet/SiegeReturnFlight.cs#L539" "打开源码"
     X["Thruster.SetGuidanceOutput()"]
@@ -1297,7 +1315,7 @@ flowchart TD
 <!-- source: Assets/Scripts/Features/Siege/Fleet/SiegeReturnFlight.cs|Stop -->
 - [SiegeSession.FixedUpdate](../Assets/Scripts/Features/Siege/SiegeSession.cs#L451)
 <!-- source: Assets/Scripts/Features/Siege/SiegeSession.cs|FixedUpdate -->
-- [SiegeGameplayStage.FixedUpdate](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L507)
+- [SiegeGameplayStage.FixedUpdate](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L519)
 <!-- source: Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs|FixedUpdate -->
 - [SiegeReturnFlight.PublishPropulsion](../Assets/Scripts/Features/Siege/Fleet/SiegeReturnFlight.cs#L539)
 <!-- source: Assets/Scripts/Features/Siege/Fleet/SiegeReturnFlight.cs|PublishPropulsion -->
@@ -2084,7 +2102,7 @@ flowchart TD
     V["WorldSessionManager.StopSession()"]
     click V "../Assets/Scripts/Features/World/WorldSessionManager.cs#L551" "打开源码"
     W["SiegeGameplayStage.Exit()"]
-    click W "../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L669" "打开源码"
+    click W "../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L681" "打开源码"
     X["PlayDraft.Restore()"]
     click X "../Assets/Scripts/Features/Simulation/Modes/PlayDraft.cs#L55" "打开源码"
     Y["GameModeController.Retry()"]
@@ -2163,7 +2181,7 @@ flowchart TD
 <!-- source: Assets/Scripts/Features/Simulation/Modes/GameModeController.cs|ReturnRoutine -->
 - [WorldSessionManager.StopSession](../Assets/Scripts/Features/World/WorldSessionManager.cs#L551)
 <!-- source: Assets/Scripts/Features/World/WorldSessionManager.cs|StopSession -->
-- [SiegeGameplayStage.Exit](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L669)
+- [SiegeGameplayStage.Exit](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L681)
 <!-- source: Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs|Exit -->
 - [PlayDraft.Restore](../Assets/Scripts/Features/Simulation/Modes/PlayDraft.cs#L55)
 <!-- source: Assets/Scripts/Features/Simulation/Modes/PlayDraft.cs|Restore -->
@@ -3278,9 +3296,9 @@ flowchart TD
     C["NavigationAvoidance.ChooseClearDirection()"]
     click C "../Assets/Scripts/Features/Navigation/Local/NavigationAvoidance.cs#L189" "打开源码"
     D["NavigationObstacleQuery.Cast()"]
-    click D "../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L72" "打开源码"
+    click D "../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L75" "打开源码"
     E["NavigationObstacleQuery.TryGetOverlapEscape()"]
-    click E "../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L161" "打开源码"
+    click E "../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L164" "打开源码"
     F["BotFlightMotion.ApplyMovement()"]
     click F "../Assets/Scripts/Features/Bots/Navigation/BotFlightMotion.cs#L114" "打开源码"
     G["NavigationAvoidance.ConstrainVelocity()"]
@@ -3333,9 +3351,9 @@ flowchart TD
 <!-- source: Assets/Scripts/Features/Navigation/Local/NavigationAvoidance.cs|Evaluate -->
 - [NavigationAvoidance.ChooseClearDirection](../Assets/Scripts/Features/Navigation/Local/NavigationAvoidance.cs#L189)
 <!-- source: Assets/Scripts/Features/Navigation/Local/NavigationAvoidance.cs|ChooseClearDirection -->
-- [NavigationObstacleQuery.Cast](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L72)
+- [NavigationObstacleQuery.Cast](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L75)
 <!-- source: Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs|Cast -->
-- [NavigationObstacleQuery.TryGetOverlapEscape](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L161)
+- [NavigationObstacleQuery.TryGetOverlapEscape](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L164)
 <!-- source: Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs|TryGetOverlapEscape -->
 - [BotFlightMotion.ApplyMovement](../Assets/Scripts/Features/Bots/Navigation/BotFlightMotion.cs#L114)
 <!-- source: Assets/Scripts/Features/Bots/Navigation/BotFlightMotion.cs|ApplyMovement -->
@@ -6876,9 +6894,9 @@ flowchart TD
     X["SiegePhaseClock.Tick()"]
     click X "../Assets/Scripts/Features/Siege/Gameplay/SiegePhaseClock.cs#L50" "打开源码"
     Y["SiegeGameplayStage.Update()"]
-    click Y "../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L323" "打开源码"
+    click Y "../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L335" "打开源码"
     Z["SiegeGameplayStage.Settle()"]
-    click Z "../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L602" "打开源码"
+    click Z "../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L614" "打开源码"
     AA["SiegeGameplayStage.BeginWave()"]
     click AA "../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L276" "打开源码"
     AB["SiegeWaveDirector.BeginWave()"]
@@ -6886,7 +6904,7 @@ flowchart TD
     Q["SiegeCombatHud.Update()"]
     click Q "../Assets/Scripts/Features/Siege/Gameplay/Interface/SiegeCombatHud.cs#L119" "打开源码"
     R["SiegeGameplayStage.Exit()"]
-    click R "../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L669" "打开源码"
+    click R "../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L681" "打开源码"
     S["SiegeCombatHud.Exit()"]
     click S "../Assets/Scripts/Features/Siege/Gameplay/Interface/SiegeCombatHud.cs#L102" "打开源码"
     T["CombatHudPanels.Restore()"]
@@ -6904,7 +6922,7 @@ flowchart TD
     AG["SiegeReturnFlight.Finish()"]
     click AG "../Assets/Scripts/Features/Siege/Fleet/SiegeReturnFlight.cs#L559" "打开源码"
     AH["SiegeGameplayStage.FixedUpdate()"]
-    click AH "../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L507" "打开源码"
+    click AH "../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L519" "打开源码"
     AI["SiegeMatch.CompleteReturn()"]
     click AI "../Assets/Scripts/Features/Siege/SiegeMatch.cs#L207" "打开源码"
     AJ["SiegeReturnFlight.Tick()"]
@@ -6985,9 +7003,9 @@ flowchart TD
 <!-- source: Assets/Scripts/Features/Siege/Gameplay/SiegePhaseClock.cs|BeginBattle -->
 - [SiegePhaseClock.Tick](../Assets/Scripts/Features/Siege/Gameplay/SiegePhaseClock.cs#L50)
 <!-- source: Assets/Scripts/Features/Siege/Gameplay/SiegePhaseClock.cs|Tick -->
-- [SiegeGameplayStage.Update](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L323)
+- [SiegeGameplayStage.Update](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L335)
 <!-- source: Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs|Update -->
-- [SiegeGameplayStage.Settle](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L602)
+- [SiegeGameplayStage.Settle](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L614)
 <!-- source: Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs|Settle -->
 - [SiegeGameplayStage.BeginWave](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L276)
 <!-- source: Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs|BeginWave -->
@@ -6995,7 +7013,7 @@ flowchart TD
 <!-- source: Assets/Scripts/Features/Siege/Battle/SiegeWaveDirector.cs|BeginWave -->
 - [SiegeCombatHud.Update](../Assets/Scripts/Features/Siege/Gameplay/Interface/SiegeCombatHud.cs#L119)
 <!-- source: Assets/Scripts/Features/Siege/Gameplay/Interface/SiegeCombatHud.cs|Update -->
-- [SiegeGameplayStage.Exit](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L669)
+- [SiegeGameplayStage.Exit](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L681)
 <!-- source: Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs|Exit -->
 - [SiegeCombatHud.Exit](../Assets/Scripts/Features/Siege/Gameplay/Interface/SiegeCombatHud.cs#L102)
 <!-- source: Assets/Scripts/Features/Siege/Gameplay/Interface/SiegeCombatHud.cs|Exit -->
@@ -7013,7 +7031,7 @@ flowchart TD
 <!-- source: Assets/Scripts/Features/Siege/Fleet/SiegeReturnFlight.cs|FailReturn -->
 - [SiegeReturnFlight.Finish](../Assets/Scripts/Features/Siege/Fleet/SiegeReturnFlight.cs#L559)
 <!-- source: Assets/Scripts/Features/Siege/Fleet/SiegeReturnFlight.cs|Finish -->
-- [SiegeGameplayStage.FixedUpdate](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L507)
+- [SiegeGameplayStage.FixedUpdate](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L519)
 <!-- source: Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs|FixedUpdate -->
 - [SiegeMatch.CompleteReturn](../Assets/Scripts/Features/Siege/SiegeMatch.cs#L207)
 <!-- source: Assets/Scripts/Features/Siege/SiegeMatch.cs|CompleteReturn -->
@@ -7045,7 +7063,7 @@ flowchart TD
     F["WeatherEventDirector.BeginWave()"]
     click F "../Assets/Scripts/Features/Weather/WeatherEventDirector.cs#L69" "打开源码"
     G["SiegeGameplayStage.Update()"]
-    click G "../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L323" "打开源码"
+    click G "../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L335" "打开源码"
     H["WeatherEventDirector.Tick()"]
     click H "../Assets/Scripts/Features/Weather/WeatherEventDirector.cs#L90" "打开源码"
     I["WeatherEventDirector.Present()"]
@@ -7067,13 +7085,13 @@ flowchart TD
     Q["WorldSessionManager.StopPreparation()"]
     click Q "../Assets/Scripts/Features/World/WorldSessionManager.cs#L497" "打开源码"
     R["SiegeGameplayStage.Exit()"]
-    click R "../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L669" "打开源码"
+    click R "../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L681" "打开源码"
     S["WeatherEventDirector.Clear()"]
     click S "../Assets/Scripts/Features/Weather/WeatherEventDirector.cs#L167" "打开源码"
     T["WeatherEventDirector.Finish()"]
     click T "../Assets/Scripts/Features/Weather/WeatherEventDirector.cs#L174" "打开源码"
     U["SiegeGameplayStage.Settle()"]
-    click U "../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L602" "打开源码"
+    click U "../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L614" "打开源码"
     V["WorldSessionManager.Fail()"]
     click V "../Assets/Scripts/Features/World/WorldSessionManager.cs#L530" "打开源码"
     W["WeatherEventDirector.OnDisable()"]
@@ -7115,7 +7133,7 @@ flowchart TD
 <!-- source: Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs|BeginWave -->
 - [WeatherEventDirector.BeginWave](../Assets/Scripts/Features/Weather/WeatherEventDirector.cs#L69)
 <!-- source: Assets/Scripts/Features/Weather/WeatherEventDirector.cs|BeginWave -->
-- [SiegeGameplayStage.Update](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L323)
+- [SiegeGameplayStage.Update](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L335)
 <!-- source: Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs|Update -->
 - [WeatherEventDirector.Tick](../Assets/Scripts/Features/Weather/WeatherEventDirector.cs#L90)
 <!-- source: Assets/Scripts/Features/Weather/WeatherEventDirector.cs|Tick -->
@@ -7137,13 +7155,13 @@ flowchart TD
 <!-- source: Assets/Scripts/Features/Siege/SiegeMatch.cs|TryCompleteWave -->
 - [WorldSessionManager.StopPreparation](../Assets/Scripts/Features/World/WorldSessionManager.cs#L497)
 <!-- source: Assets/Scripts/Features/World/WorldSessionManager.cs|StopPreparation -->
-- [SiegeGameplayStage.Exit](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L669)
+- [SiegeGameplayStage.Exit](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L681)
 <!-- source: Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs|Exit -->
 - [WeatherEventDirector.Clear](../Assets/Scripts/Features/Weather/WeatherEventDirector.cs#L167)
 <!-- source: Assets/Scripts/Features/Weather/WeatherEventDirector.cs|Clear -->
 - [WeatherEventDirector.Finish](../Assets/Scripts/Features/Weather/WeatherEventDirector.cs#L174)
 <!-- source: Assets/Scripts/Features/Weather/WeatherEventDirector.cs|Finish -->
-- [SiegeGameplayStage.Settle](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L602)
+- [SiegeGameplayStage.Settle](../Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs#L614)
 <!-- source: Assets/Scripts/Features/Siege/Gameplay/SiegeGameplayStage.cs|Settle -->
 - [WorldSessionManager.Fail](../Assets/Scripts/Features/World/WorldSessionManager.cs#L530)
 <!-- source: Assets/Scripts/Features/World/WorldSessionManager.cs|Fail -->

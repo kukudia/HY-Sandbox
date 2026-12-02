@@ -242,6 +242,7 @@
     <Compile Include="Assets\Editor\Combat\Diagnostics\NavigationSensorChecks.cs" />
     <Compile Include="Assets\Editor\Presentation\Effects\VfxGraphAuthoring.cs" />
     <Compile Include="Assets\Editor\Siege\Benchmarks\SiegePerformanceCapture.cs" />
+    <Compile Include="Assets\Editor\Siege\Benchmarks\MeridianSiegeSceneAuthoring.cs" />
     <Compile Include="Assets\Editor\World\Outposts\OutpostHudAuthoring.cs" />
     <Compile Include="Assets\Editor\Flight\ThrusterHudSetup.cs" />
     <Compile Include="Assets\Editor\Presentation\Validation\CombatVfxCapture.cs" />

@@ -48,6 +48,15 @@ public sealed class SiegeGameplayPlayerChecks : MonoBehaviour
         public float p99Ms;
         public int frames;
         public int benchmarkVersion;
+        public string scenario;
+        public int defenders;
+        public int hangars;
+        public bool overlapBroadPhase;
+        public bool fleetRvo;
+        public int combatFixedSteps;
+#if DEVELOPMENT_BUILD || UNITY_EDITOR
+        public FleetScaleTimings.Mark[] timings;
+#endif
         public int randomSeed;
         public int spawnSeed;
         public string quality;
@@ -81,6 +90,10 @@ public sealed class SiegeGameplayPlayerChecks : MonoBehaviour
     private float deadline;
     private IEnumerator scenario;
     private SiegeGameplayStage stage;
+    private bool meridian;
+#if DEVELOPMENT_BUILD || UNITY_EDITOR
+    private FleetScaleTimings timings;
+#endif
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     private static void Initialize()
     {
@@ -98,6 +111,7 @@ public sealed class SiegeGameplayPlayerChecks : MonoBehaviour
         Directory.CreateDirectory(Path.GetDirectoryName(checks.output));
         checks.soak = Array.IndexOf(args, "-siege-gameplay-soak") >= 0;
         checks.benchmark = checks.soak && Array.IndexOf(args, "-siege-gameplay-benchmark") >= 0;
+        checks.meridian = checks.benchmark && Array.IndexOf(args, "-siege-meridian") >= 0;
         checks.roof = Array.IndexOf(args, "-siege-gameplay-roof") >= 0;
         int exampleArgument = Array.IndexOf(args, "-siege-gameplay-example");
         if (exampleArgument >= 0 && exampleArgument + 1 < args.Length && int.TryParse(args[exampleArgument + 1], out int exampleIndex))
@@ -163,6 +177,9 @@ public sealed class SiegeGameplayPlayerChecks : MonoBehaviour
         {
             float frameMs = Time.unscaledDeltaTime * 1000f;
             frameTimes.Add(frameMs);
+#if DEVELOPMENT_BUILD || UNITY_EDITOR
+            timings?.Sample();
+#endif
             if (benchmark && frameMs > report.maxMs)
             {
                 report.maxMs = frameMs;
@@ -181,12 +198,33 @@ public sealed class SiegeGameplayPlayerChecks : MonoBehaviour
         Save();
     }
 
+    private void FixedUpdate()
+    {
+        if (!finished && report.phase == "combat")
+        {
+            report.combatFixedSteps++;
+        }
+    }
+
     private IEnumerator Run()
     {
         report.phase = "menu";
         yield return null;
         MainMenuController menu = Object.FindAnyObjectByType<MainMenuController>();
         Check(menu != null && menu.MenuVisible, "real standalone main menu is visible");
+        MeridianSiegeScenario fixture = null;
+        if (meridian)
+        {
+            AsyncOperation loading = SceneManager.LoadSceneAsync(MeridianSiegeScenario.ScenePath, LoadSceneMode.Additive);
+            while (!loading.isDone)
+            {
+                yield return null;
+            }
+
+            fixture = SceneObjectQuery.FindInScene<MeridianSiegeScenario>(SceneManager.GetSceneByPath(MeridianSiegeScenario.ScenePath));
+            Check(fixture != null, "authored Meridian test scenario loads in Player");
+        }
+
         if (benchmark)
         {
             // The menu applies local quality/window preferences at startup. Use transient
@@ -219,8 +257,17 @@ public sealed class SiegeGameplayPlayerChecks : MonoBehaviour
             }
         }
 
-        menu.Choose(MenuDestination.Siege);
-        menu.SelectBlueprint(exampleIndex);
+        if (fixture != null)
+        {
+            fixture.Select(menu);
+        }
+        else
+        {
+            menu.Choose(MenuDestination.Siege);
+            menu.SelectBlueprint(exampleIndex);
+        }
+
+        report.scenario = menu.Selected?.Name;
         Check(menu.Selected?.IsExample == true, "menu selects official example without creating personal files");
         menu.LaunchSelected();
         while (menu.Busy)
@@ -237,6 +284,7 @@ public sealed class SiegeGameplayPlayerChecks : MonoBehaviour
             stage.Island != null && stage.Island.PlayableBounds.size.x > 0f && stage.Cleanup != null,
             "authored floating island and cleanup presentation are available");
         int expectedHangars = stage.Base.Blueprint.blocks.Count(HangarRules.IsHangar);
+        report.hangars = expectedHangars;
         Check(
             stage.Fleet.UsesHangars && stage.Fleet.DeploymentCount == expectedHangars,
             "selected official example exposes all its actual modular hangars");
@@ -270,23 +318,37 @@ public sealed class SiegeGameplayPlayerChecks : MonoBehaviour
             ship.blocks.Count);
         // Isolate personal catalog contents while retaining production deployment, payment,
         // power, flight, enemy spawning and physical death consumers.
-        Set(stage, "defenders", new[] { option });
-        Set(stage, "attackers", new[] { option });
-        Check(stage.Fleet.FitsHangar(0, ship), "real default hangar has Finch clearance");
-        long coins = stage.Match.Coins;
-        bool deployed = stage.TryDeployAt(0, 0, out string reason);
-        Check(deployed, "production fleet purchases Finch: " + reason);
-        SiegeFleetEntry entry = stage.Fleet.Ships[0];
-        Check(
-            stage.Match.Coins == coins - option.Price && entry.IsAlive,
-            "deployment debits the actual quote exactly once");
+        SiegeFleetEntry entry = null;
+        if (fixture != null)
+        {
+            report.defenders = fixture.Deploy(stage);
+            Check(
+                stage.Fleet.Ships.Count(candidate => candidate != null && candidate.IsAlive) == report.defenders,
+                "Meridian deploys the configured defenders through actual hangars");
+        }
+        else
+        {
+            stage.ConfigureScenarioRoster(option);
+            Check(stage.Fleet.FitsHangar(0, ship), "real default hangar has Finch clearance");
+            long coins = stage.Match.Coins;
+            bool deployed = stage.TryDeployAt(0, 0, out string reason);
+            Check(deployed, "production fleet purchases Finch: " + reason);
+            entry = stage.Fleet.Ships[0];
+            report.defenders = 1;
+            Check(
+                stage.Match.Coins == coins - option.Price && entry.IsAlive,
+                "deployment debits the actual quote exactly once");
+        }
+
         if (benchmark)
         {
             WeatherEventDirector weather = Get<WeatherEventDirector>(stage, "weather");
             Check(weather != null, "first-wave weather director exists");
             Set(weather, "random", new System.Random(BenchmarkSeed));
             UnityEngine.Random.InitState(BenchmarkSeed);
-            report.benchmarkVersion = 1;
+            report.benchmarkVersion = meridian ? 2 : 1;
+            report.overlapBroadPhase = NavigationObstacleQuery.UseOverlapBroadPhase;
+            report.fleetRvo = FleetReciprocalAvoidance.Enabled;
             report.randomSeed = BenchmarkSeed;
             report.spawnSeed = stage.Settings.SpawnSeed;
             report.quality = QualitySettings.names[QualitySettings.GetQualityLevel()];
@@ -299,6 +361,13 @@ public sealed class SiegeGameplayPlayerChecks : MonoBehaviour
             report.cameraEuler = view.eulerAngles;
             // Size before timing so growing the diagnostic buffer cannot create long frames.
             frameTimes.Capacity = Mathf.CeilToInt(seconds * 150f);
+#if DEVELOPMENT_BUILD || UNITY_EDITOR
+            if (Array.IndexOf(Environment.GetCommandLineArgs(), "-siege-gameplay-markers") >= 0)
+            {
+                timings = new FleetScaleTimings();
+                report.timings = timings.Marks;
+            }
+#endif
         }
 
         Check(stage.BeginWave(), "production stage starts wave and guidance");
@@ -315,8 +384,8 @@ public sealed class SiegeGameplayPlayerChecks : MonoBehaviour
             if (!launchObserved && stage.FlightGuidance.IsComplete && stage.Match.Phase == SiegePhase.Battle)
             {
                 Check(
-                    stage.FlightGuidance.CompletedCount == 1 && stage.FlightGuidance.FailedCount == 0 && entry.IsAlive,
-                    "real powered ship completes launch in standalone Player");
+                    stage.FlightGuidance.CompletedCount == report.defenders && stage.FlightGuidance.FailedCount == 0 && (entry == null || entry.IsAlive),
+                    "real powered defenders complete launch in standalone Player");
                 launchObserved = true;
                 Capture("launched");
             }
@@ -367,6 +436,7 @@ public sealed class SiegeGameplayPlayerChecks : MonoBehaviour
         }
 
         Check(enemyObserved, "production wave spawns real enemy cockpits");
+        Check(!meridian || launchObserved, "Meridian confirms the configured launches during battle");
         if (!soak)
         {
             Check(
@@ -375,6 +445,9 @@ public sealed class SiegeGameplayPlayerChecks : MonoBehaviour
         }
 
         report.outcome = stage.Match.Phase == SiegePhase.Defeat ? "natural-base-defeated" : soak ? "natural-duration-reached" : "scripted-loop-passed";
+#if DEVELOPMENT_BUILD || UNITY_EDITOR
+        timings?.Stop();
+#endif
         Capture("final");
         report.phase = "return";
         GameModeController modes = PlayManager.instance.Modes;
@@ -465,6 +538,9 @@ public sealed class SiegeGameplayPlayerChecks : MonoBehaviour
     private void Finish()
     {
         finished = true;
+#if DEVELOPMENT_BUILD || UNITY_EDITOR
+        timings?.Stop();
+#endif
         Application.logMessageReceived -= CaptureError;
         report.status = report.errors.Count == 0 ? "passed" : "failed";
         frameTimes.Sort();

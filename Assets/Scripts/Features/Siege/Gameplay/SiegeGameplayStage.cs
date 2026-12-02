@@ -294,6 +294,18 @@ public sealed class SiegeGameplayStage : MonoBehaviour, ISiegeDeploymentHost
         return true;
     }
 
+    internal void ConfigureScenarioRoster(SiegeShipOption ship)
+    {
+        defenders = new[]
+        {
+            ship
+        };
+        attackers = new[]
+        {
+            ship
+        };
+    }
+
     public bool Repair()
     {
         if (Base == null || Settled)
