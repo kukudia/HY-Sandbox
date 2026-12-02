@@ -2,14 +2,14 @@
 
 在 Unity 打开 `Assets/Scenes/MeridianSiegeTest.unity` 后按 Play。场景加载正式菜单与攻城浮岛，选择官方 Meridian Airworks，按正式净空和付款逻辑部署两艘 Finch，再启动正常波次。四个机库中只有两个符合该舰型净空。Inspector 可换舰型、调整守军数或关闭自动开波来手动准备。编辑器菜单 `HY-Sandbox/Siege/Create Meridian Test Scene` 可以建立缺失的场景，不覆盖已有配置。
 
-Windows Development Player 使用同样的场景配置、种子和真实伤害，不施加脚本伤害。默认保持 ORCA 关闭，以便隔离整舰重叠粗筛。
+Windows Development Player 使用同样的场景配置、种子和真实伤害，不施加脚本伤害。下面的原始粗筛对照中 ORCA 关闭。使用默认开启 ORCA 的新构建复现时，加 `-DisableRvo` 隔离粗筛效果。
 
 ```powershell
 ./Tools/Validation/run-siege-baseline.ps1 -Player ./Builds/MeridianSiegeFinal/HY-Sandbox.exe -Meridian -Markers
 ./Tools/Validation/run-siege-baseline.ps1 -Player ./Builds/MeridianSiegeFinal/HY-Sandbox.exe -Meridian -Markers -LegacyOverlap
 ```
 
-报告保存于 `Builds/SiegeBaselineRuns`，包含帧时、真实波次数、舰数和物理步归一后的 `HY.Navigation.OverlapEscape`。可以另外加 `-fleet-rvo` 到独立版命令行测试交会行为。首波有真实基地、天气、自动发舰和招架伤害，但两艘守军不能替代 20 艘密集交战的原基准。
+报告保存于 `Builds/SiegeBaselineRuns`，包含帧时、真实波次数、舰数和物理步归一后的 `HY.Navigation.OverlapEscape`。用当前构建运行时，省略 `-DisableRvo` 便会测试默认开启 ORCA 的正式行为。首波有真实基地、天气、自动发舰和招架伤害，但两艘守军不能替代 20 艘密集交战的原基准。
 
 Unity 6000.6.8f1 直接从场景启动 Play：基地 2,132 个模块，两艘守军完成真实起飞，进入 Battle 并观察到两艘敌舰。Windows Development Player 使用同一构建、D3D11、1280×720、PC 画质和 30 秒采样，以新、旧、旧、新的顺序测量。四轮均通过出动、敌舰生成和返回工坊/菜单检查。
 

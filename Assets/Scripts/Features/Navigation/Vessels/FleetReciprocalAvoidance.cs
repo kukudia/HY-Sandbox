@@ -51,7 +51,7 @@ internal static class FleetReciprocalAvoidance
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void Initialize()
     {
-        Enabled = Array.IndexOf(Environment.GetCommandLineArgs(), "-fleet-rvo") >= 0;
+        Enabled = Array.IndexOf(Environment.GetCommandLineArgs(), "-no-fleet-rvo") < 0;
         fleet.Clear();
         active.Clear();
         expired.Clear();

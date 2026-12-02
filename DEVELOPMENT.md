@@ -186,7 +186,7 @@ Main底部真实uGUI快捷栏提供8槽：1–8或点击选择，Shift+1–8记�
 
 导航生产实现统一到 `Assets/Scripts/Features/Navigation`。`EnemyController` 保留战术目标、接近/横移/撤退及推进器输入，降频调用 `VesselNavigation.Evaluate`；`BotFlightMotion` 保留任务飞行、实时移动 Home 点速度与停靠。双方复用同一份 `NavigationAvoidance` 的绕行承诺、无进展脱困、初始重叠分离和近场速度约束，不再保留 EnemyController 的侧向斥力算法。
 
-自治舰的水平交会可用 Windows Player 参数 `-fleet-rvo` 试用 RVO2-CS v2.0.1。它复用逐物理步已有的整舰包围盒，在同一场景内按高度和接近趋势筛选，每 0.1 秒求解一次；对向舰各向自身右舷让行。它只调整水平速度意图，继续由原有净空检查、推进器和悬浮控制执行；静态障碍仍优先边飞边升、过障后降高，高度通道封闭才走 A*。默认关闭；复现与结果见 [ORCA 舰队试验](Docs/Validation/2026-12-02-fleet-rvo.md)。
+自治舰的水平交会默认启用 RVO2-CS v2.0.1。它复用逐物理步已有的整舰包围盒，在同一场景内按高度和接近趋势筛选，每 0.1 秒求解一次；对向舰各向自身右舷让行。它只调整水平速度意图，继续由原有净空检查、推进器和悬浮控制执行；静态障碍仍优先边飞边升、过障后降高，高度通道封闭才走 A*。Player 加 `-no-fleet-rvo` 可关闭，用法和实测见 [ORCA 舰队验证](Docs/Validation/2026-12-02-fleet-rvo.md)。
 
 实战性能场景：打开 `Assets/Scenes/MeridianSiegeTest.unity` 后按 Play，自动部署官方 Meridian Airworks、两艘 Finch 与首波敌舰；场景组件可调舰型、守军数量及自动开波。它与独立 Player 的 `-siege-meridian` 基准共用配置和真实攻城流程。舰体重叠检测先过滤明显分离的包围盒，再保留 PhysX 精确分离。对照参数和证据见 [Meridian 实战基准](Docs/Validation/2026-12-02-meridian-siege.md)。
 

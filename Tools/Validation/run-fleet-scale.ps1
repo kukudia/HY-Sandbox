@@ -3,9 +3,12 @@
 param(
     [Parameter(Mandatory)][string]$Player,
     [ValidateRange(1,12)][int]$Repeats=3,
-    [switch]$CompareRvo
+    [switch]$CompareRvo,
+    [switch]$DisableRvo,
+    [switch]$Markers
 )
 $ErrorActionPreference='Stop'
+if($CompareRvo -and $DisableRvo){ throw 'Choose either -CompareRvo or -DisableRvo.' }
 $exe=Get-Item -LiteralPath $Player
 $root=(Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../..')).Path
 $output=Join-Path $root ('Builds/FleetScaleRuns/'+(Get-Date -Format 'yyyyMMdd-HHmmss-ffff'))
@@ -17,13 +20,14 @@ Write-Output $output
 for($repeat=0; $repeat -lt $Repeats; $repeat++){
     for($i=0; $i -lt 3; $i++){
         $size=@(1,5,10)[($i+$repeat)%3]
-        $modes = if(!$CompareRvo){ @($false) } elseif(($repeat+$i)%2 -eq 0){ @($false,$true) } else { @($true,$false) }
+        $modes = if(!$CompareRvo){ @(!$DisableRvo) } elseif(($repeat+$i)%2 -eq 0){ @($false,$true) } else { @($true,$false) }
         foreach($rvo in $modes){
         $label="round-$($repeat+1)-$size-v-$size-rvo-$rvo"
         $json=Join-Path $output "$label.json"
         $log=Join-Path $output "$label.log"
         $argsList=@('-force-d3d11','-screen-fullscreen','0','-screen-width','1280','-screen-height','720','-screen-quality','PC','-fleet-scale-report',('"' + $json + '"'),'-fleet-scale-side',$size,'-logFile',('"' + $log + '"'))
-        if($rvo){ $argsList+='-fleet-rvo' }
+        if(!$rvo){ $argsList+='-no-fleet-rvo' }
+        if($Markers){ $argsList+='-fleet-scale-markers' }
         $proc=Start-Process -FilePath $exe.FullName -ArgumentList $argsList -PassThru
         try {
             if(-not $proc.WaitForExit(150000)){

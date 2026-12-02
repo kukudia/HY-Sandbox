@@ -6,7 +6,8 @@ param(
     [ValidateRange(30, 900)][int]$Seconds = 45,
     [switch]$Meridian,
     [switch]$LegacyOverlap,
-    [switch]$Markers
+    [switch]$Markers,
+    [switch]$DisableRvo
 )
 
 $ErrorActionPreference = 'Stop'
@@ -30,6 +31,7 @@ $rows = @(for ($run = 1; $run -le $Runs; $run++) {
     if ($Meridian) { $arguments += '-siege-meridian' }
     if ($LegacyOverlap) { $arguments += '-legacy-navigation-overlap' }
     if ($Markers) { $arguments += '-siege-gameplay-markers' }
+    if ($DisableRvo) { $arguments += '-no-fleet-rvo' }
     $process = Start-Process -FilePath $playerFile.FullName -ArgumentList $arguments -PassThru
     try {
         if (-not $process.WaitForExit(($Seconds + 330) * 1000)) {
@@ -55,6 +57,9 @@ $rows = @(for ($run = 1; $run -le $Runs; $run++) {
         $report.overlapBroadPhase -eq [bool]$LegacyOverlap)) {
         throw "Run $run used the wrong Meridian fixture or overlap mode. See $json"
     }
+    if ([bool]$report.fleetRvo -eq [bool]$DisableRvo) {
+        throw "Run $run used the wrong fleet RVO mode. See $json"
+    }
     $overlap = @($report.timings | Where-Object name -eq 'HY.Navigation.OverlapEscape')
     if ($Markers -and (!$report.combatFixedSteps -or !$overlap[0].available -or !$overlap[0].calls)) {
         throw "Run $run did not collect requested development markers. See $json"
@@ -67,6 +72,7 @@ $rows = @(for ($run = 1; $run -le $Runs; $run++) {
         run = $run
         scenario = $report.scenario
         defenders = $report.defenders
+        fleetRvo = $report.fleetRvo
         overlapBroadPhase = $report.overlapBroadPhase
         overlapMsPerFixedStep = if ($Markers) { $overlap[0].totalMs / $report.combatFixedSteps }
         gpu = $report.gpu
