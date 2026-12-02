@@ -188,7 +188,7 @@ Main底部真实uGUI快捷栏提供8槽：1–8或点击选择，Shift+1–8记�
 
 自治舰的水平交会默认启用 RVO2-CS v2.0.1。它复用逐物理步已有的整舰包围盒，在同一场景内按高度和接近趋势筛选，每 0.1 秒求解一次；对向舰各向自身右舷让行。它只调整水平速度意图，继续由原有净空检查、推进器和悬浮控制执行；静态障碍仍优先边飞边升、过障后降高，高度通道封闭才走 A*。Player 加 `-no-fleet-rvo` 可关闭，用法和实测见 [ORCA 舰队验证](Docs/Validation/2026-12-02-fleet-rvo.md)。
 
-实战性能场景：打开 `Assets/Scenes/MeridianSiegeTest.unity` 后按 Play，自动部署官方 Meridian Airworks、两艘 Finch 与首波敌舰；场景组件可调舰型、守军数量及自动开波。它与独立 Player 的 `-siege-meridian` 基准共用配置和真实攻城流程。舰体重叠检测先过滤明显分离的包围盒，再保留 PhysX 精确分离。对照参数和证据见 [Meridian 实战基准](Docs/Validation/2026-12-02-meridian-siege.md)。
+实战性能场景：打开 `Assets/Scenes/MeridianSiegeTest.unity` 后按 Play，自动部署官方 Meridian Airworks、两艘 Finch 与首波敌舰；场景组件可调舰型、守军数量及自动开波。它与独立 Player 的 `-siege-meridian` 基准共用配置和真实攻城流程。舰体重叠检测先过滤明显分离的包围盒，密集时按舰体区域整批剔除，剩余候选仍由 PhysX 计算精确分离方向。对照参数和证据见 [Meridian 实战基准](Docs/Validation/2026-12-02-meridian-siege.md)及[舰体重叠优化](Docs/Validation/2026-12-02-hull-overlap.md)。
 
 **效率优先**：持续到达、到达时间和航程优先于零接触；轻微接触作为观测指标，卡死、反复换向、明显绕远及无法恢复仍属于失败。速度走廊按可执行制动距离逐物理步检查，不额外使用1.5倍保守前瞻。路线和局部绕行已有方向记忆，跟随期间不再等待战斗航向保持冷却；转弯仍由连续驾驶/推进器执行。导航不直接写舰船刚体速度。
 

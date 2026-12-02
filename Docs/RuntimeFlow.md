@@ -215,7 +215,7 @@ flowchart TD
     H["FleetScalePlayerChecks.Finish()"]
     click H "../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L412" "打开源码"
     I["FleetScaleTimings.Sample()"]
-    click I "../Assets/Scripts/Features/Combat/Skirmish/FleetScaleTimings.cs#L71" "打开源码"
+    click I "../Assets/Scripts/Features/Combat/Skirmish/FleetScaleTimings.cs#L73" "打开源码"
     A -.->|加载场景| B
     B -.->|后续帧| C
     C --> D
@@ -242,7 +242,7 @@ flowchart TD
 <!-- source: Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs|Evaluate -->
 - [FleetScalePlayerChecks.Finish](../Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs#L412)
 <!-- source: Assets/Scripts/Features/Combat/Skirmish/FleetScalePlayerChecks.cs|Finish -->
-- [FleetScaleTimings.Sample](../Assets/Scripts/Features/Combat/Skirmish/FleetScaleTimings.cs#L71)
+- [FleetScaleTimings.Sample](../Assets/Scripts/Features/Combat/Skirmish/FleetScaleTimings.cs#L73)
 <!-- source: Assets/Scripts/Features/Combat/Skirmish/FleetScaleTimings.cs|Sample -->
 
 ## 非凸浮岛接触与独立Player验证
@@ -252,9 +252,9 @@ flowchart TD
 ```mermaid
 flowchart TD
     A["NavigationObstacleQuery.Cast()"]
-    click A "../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L75" "打开源码"
+    click A "../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L84" "打开源码"
     B["NavigationObstacleQuery.TryGetOverlapEscape()"]
-    click B "../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L164" "打开源码"
+    click B "../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L175" "打开源码"
     C["ImpactPhysics.ClosestPoint()"]
     click C "../Assets/Scripts/Features/Simulation/Physics/ImpactPhysics.cs#L77" "打开源码"
     D["TurretProjectile.ResolveOverlaps()"]
@@ -279,6 +279,10 @@ flowchart TD
     click M "../Assets/Scripts/Features/Siege/Validation/MeridianSiegeScenario.cs#L51" "打开源码"
     N["MeridianSiegeScenario.Deploy()"]
     click N "../Assets/Scripts/Features/Siege/Validation/MeridianSiegeScenario.cs#L66" "打开源码"
+    O["NavigationObstacleQuery.FindOverlapCandidates()"]
+    click O "../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L280" "打开源码"
+    P["NavigationObstacleQuery.BuildHullRegions()"]
+    click P "../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L307" "打开源码"
     A --> C
     B -->|球形路径| C
     D --> C
@@ -294,11 +298,13 @@ flowchart TD
     L --> H
     L --> N
     L --> I
+    B -->|复用缓冲查询| O
+    B -->|密集整舰候选| P
 ```
 
-- [NavigationObstacleQuery.Cast](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L75)
+- [NavigationObstacleQuery.Cast](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L84)
 <!-- source: Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs|Cast -->
-- [NavigationObstacleQuery.TryGetOverlapEscape](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L164)
+- [NavigationObstacleQuery.TryGetOverlapEscape](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L175)
 <!-- source: Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs|TryGetOverlapEscape -->
 - [ImpactPhysics.ClosestPoint](../Assets/Scripts/Features/Simulation/Physics/ImpactPhysics.cs#L77)
 <!-- source: Assets/Scripts/Features/Simulation/Physics/ImpactPhysics.cs|ClosestPoint -->
@@ -324,6 +330,10 @@ flowchart TD
 <!-- source: Assets/Scripts/Features/Siege/Validation/MeridianSiegeScenario.cs|Select -->
 - [MeridianSiegeScenario.Deploy](../Assets/Scripts/Features/Siege/Validation/MeridianSiegeScenario.cs#L66)
 <!-- source: Assets/Scripts/Features/Siege/Validation/MeridianSiegeScenario.cs|Deploy -->
+- [NavigationObstacleQuery.FindOverlapCandidates](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L280)
+<!-- source: Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs|FindOverlapCandidates -->
+- [NavigationObstacleQuery.BuildHullRegions](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L307)
+<!-- source: Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs|BuildHullRegions -->
 
 ## 机库可编辑出入口与垂直返航
 
@@ -3296,9 +3306,9 @@ flowchart TD
     C["NavigationAvoidance.ChooseClearDirection()"]
     click C "../Assets/Scripts/Features/Navigation/Local/NavigationAvoidance.cs#L189" "打开源码"
     D["NavigationObstacleQuery.Cast()"]
-    click D "../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L75" "打开源码"
+    click D "../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L84" "打开源码"
     E["NavigationObstacleQuery.TryGetOverlapEscape()"]
-    click E "../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L164" "打开源码"
+    click E "../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L175" "打开源码"
     F["BotFlightMotion.ApplyMovement()"]
     click F "../Assets/Scripts/Features/Bots/Navigation/BotFlightMotion.cs#L114" "打开源码"
     G["NavigationAvoidance.ConstrainVelocity()"]
@@ -3351,9 +3361,9 @@ flowchart TD
 <!-- source: Assets/Scripts/Features/Navigation/Local/NavigationAvoidance.cs|Evaluate -->
 - [NavigationAvoidance.ChooseClearDirection](../Assets/Scripts/Features/Navigation/Local/NavigationAvoidance.cs#L189)
 <!-- source: Assets/Scripts/Features/Navigation/Local/NavigationAvoidance.cs|ChooseClearDirection -->
-- [NavigationObstacleQuery.Cast](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L75)
+- [NavigationObstacleQuery.Cast](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L84)
 <!-- source: Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs|Cast -->
-- [NavigationObstacleQuery.TryGetOverlapEscape](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L164)
+- [NavigationObstacleQuery.TryGetOverlapEscape](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L175)
 <!-- source: Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs|TryGetOverlapEscape -->
 - [BotFlightMotion.ApplyMovement](../Assets/Scripts/Features/Bots/Navigation/BotFlightMotion.cs#L114)
 <!-- source: Assets/Scripts/Features/Bots/Navigation/BotFlightMotion.cs|ApplyMovement -->

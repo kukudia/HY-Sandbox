@@ -136,6 +136,7 @@ public static class SharedNavigationPlayChecks
                     vesselSettings,
                     20f).OverrideDirection);
             wing.SetActive(false);
+            CheckDenseHull(checks, root.transform, vesselSettings);
             string report = string.Join("\n", checks);
             Directory.CreateDirectory("Temp/NavigationCombat");
             File.WriteAllText("Temp/NavigationCombat/shared-checks.txt", report);
@@ -146,6 +147,63 @@ public static class SharedNavigationPlayChecks
             Object.DestroyImmediate(root);
             SceneManager.UnloadSceneAsync(scene);
         }
+    }
+
+    private static void CheckDenseHull(List<string> checks, Transform fixture, NavigationAvoidanceSettings settings)
+    {
+        Vector3 center = Vector3.up * 20f;
+        GameObject owner = new GameObject("Dense hull");
+        owner.transform.SetParent(fixture, false);
+        owner.transform.localPosition = center;
+        owner.AddComponent<Rigidbody>().isKinematic = true;
+        for (int i = 0; i < 40; i++)
+        {
+            float x = i < 20 ? -4f : 4f;
+            Box(owner.transform, "Hull filler", new Vector3(x, 0f, (i % 20 - 10) * 0.35f), Vector3.one * 0.25f);
+        }
+
+        // The wing spans X=0, while all contacts are on the other side of its center.
+        Box(owner.transform, "Cross-region wing", new Vector3(-1f, 0f, 0f), new Vector3(4f, 1f, 3f));
+        var barriers = new GameObject[12];
+        for (int i = 0; i < barriers.Length; i++)
+        {
+            barriers[i] = Box(
+                fixture,
+                "Wing contact",
+                center + new Vector3(1.1f, 0f, i * 0.08f - 0.44f),
+                new Vector3(0.5f, 1f, 0.1f));
+        }
+
+        settings.HullBounds = new Bounds(center, new Vector3(10f, 2f, 9f));
+        var vessel = new NavigationAvoidance(owner.transform);
+        Physics.SyncTransforms();
+        NavigationAvoidanceResult overlap = vessel.Evaluate(
+            null,
+            Vector3.zero,
+            Vector3.right,
+            1f,
+            settings,
+            12f);
+        Check(
+            checks,
+            "Dense hull separates from contacts across the region split",
+            overlap.OverrideDirection && overlap.Direction.x < -0.99f);
+        foreach (GameObject barrier in barriers)
+        {
+            barrier.SetActive(false);
+        }
+
+        Physics.SyncTransforms();
+        Check(
+            checks,
+            "Dense hull clears separation after contacts are removed",
+            !vessel.Evaluate(
+                null,
+                Vector3.zero,
+                Vector3.right,
+                1f,
+                settings,
+                12f).OverrideDirection);
     }
 
     private static GameObject Box(Transform parent, string name, Vector3 position, Vector3 size)

@@ -35,6 +35,8 @@ internal sealed class FleetScaleTimings
             "Gfx.WaitForPresentOnGfxThread",
             "HY.Navigation.HullBounds",
             "HY.Navigation.OverlapEscape",
+            "HY.Navigation.OverlapCandidates",
+            "HY.Navigation.OverlapPairs",
             "HY.Navigation.ObstacleCast",
             "HY.Navigation.FleetOrca",
             "HY.Flight.AvailableAcceleration",

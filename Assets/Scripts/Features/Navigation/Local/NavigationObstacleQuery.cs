@@ -14,6 +14,9 @@ internal sealed class NavigationObstacleQuery
     private Collider[] _overlaps = new Collider[32];
     private Collider[] _bodyColliders;
     private readonly List<(Collider Shape, Bounds Bounds)> _overlapHull = new();
+    private HullRegion[] _hullRegions;
+    private const int RegionHullMinimum = 32;
+    private const int RegionCandidateMinimum = 8;
     internal static readonly bool UseOverlapBroadPhase = Array.IndexOf(Environment.GetCommandLineArgs(), "-legacy-navigation-overlap") < 0;
     private readonly Dictionary<Collider, bool> _ignoredColliders = new Dictionary<Collider, bool>();
     private NavigationAvoidanceSettings _settings;
@@ -22,6 +25,12 @@ internal sealed class NavigationObstacleQuery
     private Vector3 _samplePosition;
     private Collider _overlapObstacle;
     private Vector3 _overlapEscape;
+    private struct HullRegion
+    {
+        internal Bounds Bounds;
+        internal List<int> Shapes;
+    }
+
     internal int QueryCount
     {
         get; private set;
@@ -161,6 +170,8 @@ internal sealed class NavigationObstacleQuery
 
     // SphereCast 不报告起点内部的形状；用重叠查询和物理最小分离方向补全该边界。
     private static readonly Unity.Profiling.ProfilerMarker OverlapEscapeMarker = new("HY.Navigation.OverlapEscape");
+    private static readonly Unity.Profiling.ProfilerMarker OverlapCandidatesMarker = new("HY.Navigation.OverlapCandidates");
+    private static readonly Unity.Profiling.ProfilerMarker OverlapPairsMarker = new("HY.Navigation.OverlapPairs");
     internal bool TryGetOverlapEscape(out Vector3 escape)
     {
         using var timing = OverlapEscapeMarker.Auto();
@@ -168,8 +179,108 @@ internal sealed class NavigationObstacleQuery
         _overlapObstacle = null;
         _overlapEscape = Vector3.zero;
         float radius = Mathf.Max(0.05f, _settings.ClearanceRadius);
-        PhysicsScene physics = _transform.gameObject.scene.GetPhysicsScene();
         Bounds bounds = CurrentBounds();
+        int count = FindOverlapCandidates(bounds, radius);
+        using var pairs = OverlapPairsMarker.Auto();
+        float deepest = 0f;
+        bool useBroadPhase = _settings.UseHull && UseOverlapBroadPhase;
+        _overlapHull.Clear();
+        int candidates = 0;
+        bool useRegions = false;
+        for (int i = 0; i < count; i++)
+        {
+            Collider obstacle = _overlaps[i];
+            if (IsIgnored(obstacle))
+            {
+                continue;
+            }
+
+            candidates++;
+            if (useBroadPhase && candidates == 1)
+            {
+                foreach (Collider shape in _bodyColliders)
+                {
+                    if (IsActiveBodyShape(shape))
+                    {
+                        _overlapHull.Add((shape, shape.bounds));
+                    }
+                }
+            }
+
+            if (useBroadPhase && candidates == RegionCandidateMinimum && _overlapHull.Count >= RegionHullMinimum)
+            {
+                BuildHullRegions(bounds.center);
+                useRegions = true;
+            }
+
+            Vector3 offset = _settings.UseHull ? Vector3.zero : _transform.position - ImpactPhysics.ClosestPoint(obstacle, _transform.position);
+            float distance = offset.magnitude;
+            Vector3 direction = distance > 0.001f ? offset / distance : Vector3.zero;
+            float depth = !_settings.UseHull && distance > 0.001f ? radius - distance : 0f;
+            var probe = new PenetrationProbe(obstacle, useBroadPhase);
+            if (useRegions)
+            {
+                int bestIndex = int.MaxValue;
+                foreach (HullRegion region in _hullRegions)
+                {
+                    if (region.Shapes.Count == 0 || !region.Bounds.Intersects(probe.Bounds))
+                    {
+                        continue;
+                    }
+
+                    foreach (int index in region.Shapes)
+                    {
+                        var shape = _overlapHull[index];
+                        if (shape.Bounds.Intersects(probe.Bounds) && probe.TryMeasure(shape.Shape, out Vector3 separation, out float penetration) && (penetration > depth || (penetration == depth && penetration > 0f && index < bestIndex)))
+                        {
+                            direction = separation;
+                            depth = penetration;
+                            bestIndex = index;
+                        }
+                    }
+                }
+            }
+            else
+            {
+                int hullCount = useBroadPhase ? _overlapHull.Count : _bodyColliders.Length;
+                for (int j = 0; j < hullCount; j++)
+                {
+                    Collider body = useBroadPhase ? _overlapHull[j].Shape : _bodyColliders[j];
+                    if (useBroadPhase ? !_overlapHull[j].Bounds.Intersects(probe.Bounds) : !IsActiveBodyShape(body))
+                    {
+                        continue;
+                    }
+
+                    if (probe.TryMeasure(body, out Vector3 separation, out float penetration) && penetration > depth)
+                    {
+                        direction = separation;
+                        depth = penetration;
+                    }
+                }
+            }
+
+            if (_settings.UseHull)
+            {
+                direction.y = 0f;
+                direction = direction.normalized;
+            }
+
+            if (depth > deepest && direction.sqrMagnitude > 0.01f)
+            {
+                deepest = depth;
+                escape = direction;
+                _overlapObstacle = obstacle;
+            }
+        }
+
+        _overlapEscape = escape;
+        return deepest > 0.01f;
+    }
+
+    private int FindOverlapCandidates(Bounds bounds, float radius)
+    {
+        using var timing = OverlapCandidatesMarker.Auto();
+        PhysicsScene physics = _transform.gameObject.scene.GetPhysicsScene();
         int count;
         do
         {
@@ -190,81 +301,67 @@ internal sealed class NavigationObstacleQuery
         }
         while (true);
         Saturated |= count == _overlaps.Length;
-        float deepest = 0f;
-        bool useBroadPhase = _settings.UseHull && UseOverlapBroadPhase;
-        _overlapHull.Clear();
-        bool sampledHull = false;
-        for (int i = 0; i < count; i++)
+        return count;
+    }
+
+    private void BuildHullRegions(Vector3 center)
+    {
+        _hullRegions ??= new HullRegion[8];
+        for (int i = 0; i < _hullRegions.Length; i++)
         {
-            Collider obstacle = _overlaps[i];
-            if (IsIgnored(obstacle))
-            {
-                continue;
-            }
-
-            if (useBroadPhase && !sampledHull)
-            {
-                foreach (Collider shape in _bodyColliders)
-                {
-                    if (IsActiveBodyShape(shape))
-                    {
-                        _overlapHull.Add((shape, shape.bounds));
-                    }
-                }
-
-                sampledHull = true;
-            }
-
-            Vector3 offset = _settings.UseHull ? Vector3.zero : _transform.position - ImpactPhysics.ClosestPoint(obstacle, _transform.position);
-            float distance = offset.magnitude;
-            Vector3 direction = distance > 0.001f ? offset / distance : Vector3.zero;
-            float depth = !_settings.UseHull && distance > 0.001f ? radius - distance : 0f;
-            Bounds obstacleBounds = useBroadPhase ? obstacle.bounds : default;
-            // Conservative world-space coarse reject; PhysX still computes every possible separation.
-            obstacleBounds.Expand(0.02f);
-            Transform obstaclePose = obstacle.transform;
-            Vector3 obstaclePosition = obstaclePose.position;
-            Quaternion obstacleRotation = obstaclePose.rotation;
-            int hullCount = useBroadPhase ? _overlapHull.Count : _bodyColliders.Length;
-            for (int j = 0; j < hullCount; j++)
-            {
-                Collider body = useBroadPhase ? _overlapHull[j].Shape : _bodyColliders[j];
-                if (useBroadPhase ? !_overlapHull[j].Bounds.Intersects(obstacleBounds) : !IsActiveBodyShape(body))
-                {
-                    continue;
-                }
-
-                if (Physics.ComputePenetration(
-                    body,
-                    body.transform.position,
-                    body.transform.rotation,
-                    obstacle,
-                    obstaclePosition,
-                    obstacleRotation,
-                    out Vector3 separation,
-                    out float penetration) && penetration > depth)
-                {
-                    direction = separation;
-                    depth = penetration;
-                }
-            }
-
-            if (_settings.UseHull)
-            {
-                direction.y = 0f;
-                direction = direction.normalized;
-            }
-
-            if (depth > deepest && direction.sqrMagnitude > 0.01f)
-            {
-                deepest = depth;
-                escape = direction;
-                _overlapObstacle = obstacle;
-            }
+            (_hullRegions[i].Shapes ??= new List<int>()).Clear();
         }
 
-        _overlapEscape = escape;
-        return deepest > 0.01f;
+        for (int i = 0; i < _overlapHull.Count; i++)
+        {
+            Bounds bounds = _overlapHull[i].Bounds;
+            Vector3 position = bounds.center;
+            int region = (position.x >= center.x ? 1 : 0) | (position.y >= center.y ? 2 : 0) | (position.z >= center.z ? 4 : 0);
+            ref HullRegion group = ref _hullRegions[region];
+            // A shape can cross the split planes. Union its full bounds so the reject stays conservative.
+            if (group.Shapes.Count == 0)
+            {
+                group.Bounds = bounds;
+            }
+            else
+            {
+                group.Bounds.Encapsulate(bounds);
+            }
+
+            group.Shapes.Add(i);
+        }
+    }
+
+    private readonly struct PenetrationProbe
+    {
+        private readonly Collider obstacle;
+        private readonly Vector3 position;
+        private readonly Quaternion rotation;
+        internal readonly Bounds Bounds;
+        internal PenetrationProbe(Collider obstacle, bool useBroadPhase)
+        {
+            this.obstacle = obstacle;
+            Transform pose = obstacle.transform;
+            position = pose.position;
+            rotation = pose.rotation;
+            Bounds bounds = useBroadPhase ? obstacle.bounds : default;
+            bounds.Expand(0.02f);
+            Bounds = bounds;
+        }
+
+        internal bool TryMeasure(Collider body, out Vector3 separation, out float penetration)
+        {
+            Transform pose = body.transform;
+            return Physics.ComputePenetration(
+                body,
+                pose.position,
+                pose.rotation,
+                obstacle,
+                position,
+                rotation,
+                out separation,
+                out penetration);
+        }
     }
 
     private bool IsActiveBodyShape(Collider body)

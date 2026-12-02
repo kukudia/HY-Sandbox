@@ -1953,8 +1953,9 @@ HY-Sandbox/
 | 类型 | 方法签名 | 可见性 |
 | --- | --- | --- |
 | SharedNavigationPlayChecks | [`string Run()`](../Assets/Editor/Navigation/Validation/SharedNavigationPlayChecks.cs#L12) | public static |
-| SharedNavigationPlayChecks | [`GameObject Box(Transform parent, string name, Vector3 position, Vector3 size)`](../Assets/Editor/Navigation/Validation/SharedNavigationPlayChecks.cs#L151) | private static |
-| SharedNavigationPlayChecks | [`void Check(List<string> checks, string name, bool passed)`](../Assets/Editor/Navigation/Validation/SharedNavigationPlayChecks.cs#L160) | private static |
+| SharedNavigationPlayChecks | [`void CheckDenseHull(List<string> checks, Transform fixture, NavigationAvoidanceSettings settings)`](../Assets/Editor/Navigation/Validation/SharedNavigationPlayChecks.cs#L152) | private static |
+| SharedNavigationPlayChecks | [`GameObject Box(Transform parent, string name, Vector3 position, Vector3 size)`](../Assets/Editor/Navigation/Validation/SharedNavigationPlayChecks.cs#L209) | private static |
+| SharedNavigationPlayChecks | [`void Check(List<string> checks, string name, bool passed)`](../Assets/Editor/Navigation/Validation/SharedNavigationPlayChecks.cs#L218) | private static |
 
 ## Assets/Editor/Power/ActivePowerPlayChecks.cs
 
@@ -4551,8 +4552,8 @@ HY-Sandbox/
 
 | 类型 | 方法签名 | 可见性 |
 | --- | --- | --- |
-| FleetScaleTimings | [`void Sample()`](../Assets/Scripts/Features/Combat/Skirmish/FleetScaleTimings.cs#L71) | internal |
-| FleetScaleTimings | [`void Stop()`](../Assets/Scripts/Features/Combat/Skirmish/FleetScaleTimings.cs#L84) | internal |
+| FleetScaleTimings | [`void Sample()`](../Assets/Scripts/Features/Combat/Skirmish/FleetScaleTimings.cs#L73) | internal |
+| FleetScaleTimings | [`void Stop()`](../Assets/Scripts/Features/Combat/Skirmish/FleetScaleTimings.cs#L86) | internal |
 
 ## Assets/Scripts/Features/Combat/Skirmish/SkirmishHud.cs
 
@@ -5291,16 +5292,19 @@ HY-Sandbox/
 
 | 类型 | 方法签名 | 可见性 |
 | --- | --- | --- |
-| NavigationObstacleQuery | [`void Configure(NavigationAvoidanceSettings settings, Transform target)`](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L41) | internal |
-| NavigationObstacleQuery | [`void BeginQuery()`](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L57) | internal |
-| NavigationObstacleQuery | [`void UpdateHull(Bounds bounds)`](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L62) | internal |
-| NavigationObstacleQuery | [`void ClearOverlap()`](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L68) | internal |
-| NavigationObstacleQuery | [`bool Cast(Vector3 direction, float range, out RaycastHit nearest)`](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L75) | internal |
-| NavigationObstacleQuery | [`bool TryGetOverlapEscape(out Vector3 escape)`](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L164) | internal |
-| NavigationObstacleQuery | [`bool IsActiveBodyShape(Collider body)`](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L270) | private |
-| NavigationObstacleQuery | [`Bounds CurrentBounds()`](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L275) | private |
-| NavigationObstacleQuery | [`bool IsIgnored(Collider collider)`](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L282) | private |
-| NavigationObstacleQuery | [`bool ShouldIgnoreCollider(Collider collider)`](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L298) | private |
+| NavigationObstacleQuery | [`void Configure(NavigationAvoidanceSettings settings, Transform target)`](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L50) | internal |
+| NavigationObstacleQuery | [`void BeginQuery()`](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L66) | internal |
+| NavigationObstacleQuery | [`void UpdateHull(Bounds bounds)`](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L71) | internal |
+| NavigationObstacleQuery | [`void ClearOverlap()`](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L77) | internal |
+| NavigationObstacleQuery | [`bool Cast(Vector3 direction, float range, out RaycastHit nearest)`](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L84) | internal |
+| NavigationObstacleQuery | [`bool TryGetOverlapEscape(out Vector3 escape)`](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L175) | internal |
+| NavigationObstacleQuery | [`int FindOverlapCandidates(Bounds bounds, float radius)`](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L280) | private |
+| NavigationObstacleQuery | [`void BuildHullRegions(Vector3 center)`](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L307) | private |
+| PenetrationProbe | [`bool TryMeasure(Collider body, out Vector3 separation, out float penetration)`](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L352) | internal |
+| NavigationObstacleQuery | [`bool IsActiveBodyShape(Collider body)`](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L367) | private |
+| NavigationObstacleQuery | [`Bounds CurrentBounds()`](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L372) | private |
+| NavigationObstacleQuery | [`bool IsIgnored(Collider collider)`](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L379) | private |
+| NavigationObstacleQuery | [`bool ShouldIgnoreCollider(Collider collider)`](../Assets/Scripts/Features/Navigation/Local/NavigationObstacleQuery.cs#L395) | private |
 
 ## Assets/Scripts/Features/Navigation/NavigationAvoidanceResult.cs
 
